@@ -291,9 +291,16 @@ class PI05Model:
         # episode and re-checks the numerics in this process.
         trusted, detail = golden_check(self.policy, checkpoint_dir)
         print(f"[robosyn_team] π0.5 self-check on {self.jax_device}: {'ok' if trusted else 'MISMATCH'}; {detail}")
-        if sample_kwargs and (checkpoint_dir / GOLDEN_FILE).is_file():
+        if (checkpoint_dir / GOLDEN_FILE).is_file():
+            # Compile the call the evaluation makes (the policy's own noise and the configured sampler).
+            # The self-check passes fixed noise, which JAX compiles as a separate function, so without this
+            # warm-up the first inference of the first episode included an ~8 s compilation (A800,
+            # 2026-11-22).  The sampling RNG is restored, so the episodes draw the same noise as before.
             golden = np.load(checkpoint_dir / GOLDEN_FILE, allow_pickle=False)
-            self.policy.infer(golden_observation(golden))   # compile the configured sampler too
+            rng = getattr(self.policy, "_rng", None)
+            self.policy.infer(golden_observation(golden))
+            if rng is not None:
+                self.policy._rng = rng
         self.flow_steps = int(flow_steps) if flow_steps else None
         self.train_config_name = train_config_name
         self.checkpoint_dir = checkpoint_dir
@@ -319,6 +326,12 @@ class PI05Model:
         self.watchdog = Watchdog(**watchdog) if watchdog else None
         # Real-robot execution guards (runtime_guards.py): chunk-seam blending, per-step joint limit,
         # step budget and stall recovery.  None unless the task's usr_args.runtime is set.
+        # runtime.episode_seconds is the wall-clock budget of one episode (episode_clock.py); the clock
+        # itself always runs and prints a per-episode timing summary.
+        runtime = dict(runtime or {})
+        from .episode_clock import EpisodeClock
+
+        self.clock = EpisodeClock(budget_s=float(runtime.pop("episode_seconds", 0) or 0))
         self.guard = None
         if runtime:
             from .runtime_guards import RuntimeGuard
@@ -395,10 +408,14 @@ class PI05Model:
         self.instruction = None
         self.observation_window = None
         self._prev_raw = None
+        self._last_info = None
         if self.watchdog is not None:
             self.watchdog.reset()
         if self.guard is not None:
             self.guard.reset()
+        clock = getattr(self, "clock", None)
+        if clock is not None:
+            clock.start_episode()
 
 
 class Watchdog:
@@ -667,8 +684,40 @@ def _as_done(value) -> bool:
     return bool(value)
 
 
+def _step(env, action_tensor, clock):
+    """env.step for one command, timed (sending, execution, feedback and the returned observation)."""
+    if clock is None:
+        return env.step(action_tensor)
+    started = clock.before_command()
+    try:
+        return env.step(action_tensor)
+    finally:
+        clock.after_command(started)
+
+
+def _success(env, clock) -> bool:
+    if clock is None:
+        return bool(env.get_wrapper_attr("is_task_success")())
+    started = clock.before_check()
+    try:
+        return bool(env.get_wrapper_attr("is_task_success")())
+    finally:
+        clock.after_check(started)
+
+
 def eval(env, model, obs):
-    """One inference cycle plus open-loop execution of the predicted chunk."""
+    """One inference cycle plus open-loop execution of the predicted chunk (timed, see episode_clock.py)."""
+    clock = getattr(model, "clock", None)
+    if clock is not None:
+        clock.enter()
+    try:
+        return _eval_chunk(env, model, obs, clock)
+    finally:
+        if clock is not None:
+            clock.leave()
+
+
+def _eval_chunk(env, model, obs, clock):
     from policy.inference_timing import finish_inference, start_inference
 
     if model.observation_window is None:
@@ -684,6 +733,14 @@ def eval(env, model, obs):
         actions = guard.prepare(actions, state)
     action_tensors = [format_action(action, env) for action in actions]
     finish_inference(started_at, inference_times_s, model.pytorch_device)
+    if clock is not None:
+        clock.inference(inference_times_s[-1], len(actions))
+        last_info = getattr(model, "_last_info", None)
+        if last_info is not None and not clock.allows(len(actions)):
+            # Not enough wall-clock time left for this chunk: end the episode now as a failure
+            # (printed with its reason) rather than running into the evaluation time limit.
+            clock.stop(len(actions))
+            return obs, last_info, True, inference_times_s
 
     # Open-loop chunk execution; the next call re-encodes the latest observation,
     # so intermediate frames are not converted.
@@ -693,12 +750,13 @@ def eval(env, model, obs):
     final_obs, info, truncated = obs, None, False
     recovery = None
     for action, action_tensor in zip(actions, action_tensors):
-        final_obs, _reward, _terminated, truncated, info = env.step(action_tensor)
+        final_obs, _reward, _terminated, truncated, info = _step(env, action_tensor, clock)
+        model._last_info = info
         if guard is not None:
             guard.record(action, _qpos(final_obs))
-        if env.get_wrapper_attr("is_task_success")():
-            return final_obs, info, truncated, inference_times_s
-        if _as_done(truncated):
+        if _success(env, clock) or _as_done(truncated):
+            if clock is not None:
+                clock.ended = True
             return final_obs, info, truncated, inference_times_s
         if wd is not None:
             missed = wd.after_step(action, _qpos(final_obs))
@@ -717,14 +775,19 @@ def eval(env, model, obs):
         recovery = wd.recovery("stall")
     if recovery and guard is not None:
         recovery = guard.prepare(recovery, seam=False)
+    if recovery is not None and len(recovery) and clock is not None and not clock.allows(len(recovery)):
+        recovery = None            # no time left for the way back; the next call ends the episode
     for action in recovery if recovery is not None else ():
-        final_obs, _reward, _terminated, truncated, info = env.step(format_action(action, env))
+        final_obs, _reward, _terminated, truncated, info = _step(env, format_action(action, env), clock)
+        model._last_info = info
         if wd is not None:
             wd.history.append(action)
             wd.states.append(_qpos(final_obs))
         if guard is not None:
             guard.record(action, _qpos(final_obs))
-        if env.get_wrapper_attr("is_task_success")() or _as_done(truncated):
+        if _success(env, clock) or _as_done(truncated):
+            if clock is not None:
+                clock.ended = True
             break
     return final_obs, info, truncated, inference_times_s
 

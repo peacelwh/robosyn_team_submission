@@ -17,6 +17,8 @@ policy/robosyn_team/
 ├── setup_env.sh           # builds policy/pi05/.venv: official uv.lock + dexsim-engine 0.4.3 (see below)
 ├── pi05_runtime.py        # self-contained π0.5 loader/runner (see "π0.5 tasks")
 ├── runtime_guards.py      # finals real-robot guards (usr_args.runtime): chunk-seam blend, joint step/limit clip, step budget
+├── episode_clock.py       # per-episode timing report and wall-clock budget (usr_args.runtime.episode_seconds)
+├── tests/                 # reproduction tests of the real-robot timeout (no GPU, simulator or checkpoint needed)
 └── task_checkpoints.json  # task -> family, Hugging Face repo/revision, rollout parameters
 ```
 
@@ -116,6 +118,20 @@ Notes for the evaluation machine:
   completed).  Only the policy's own commands and the observed joint state are
   used.  `usr_args.speed` replays each chunk faster (1.25 = human demonstration
   pace on the 10 Hz robot for our ts2 checkpoints).
+* **Episode timing and wall-clock budget (correction of 2026-11-22, `episode_clock.py`).**
+  The organisers stop a real-robot episode after 600 s of wall-clock time.  In the
+  reported water_pouring episode one `env.step` took 0.63 s on average (958 commands in
+  600 s), so any episode that uses most of the 1000-command budget ran past 600 s.
+  The runtime now prints one `[robosyn_team] timing: {...}` line per episode with the
+  time to the first command, synchronized inference, time inside `env.step` (command,
+  execution, feedback and returned observation, which the policy cannot separate), time
+  inside `is_task_success`, the rest of the policy, the evaluator between calls, the
+  total, and the counts.  `ROBOSYN_TIMING_LOG=<file>` also appends these lines as JSON.
+  With `usr_args.runtime.episode_seconds` (540 for all ten tasks) the runtime does not
+  start a chunk whose commands, at the mean `env.step` time measured in the episode,
+  would end after that budget: it prints the reason and ends the episode as a failure
+  (`truncated`) instead of running into the limit.  Otherwise the commands are unchanged,
+  command for command.  Tests: `python policy/robosyn_team/tests/test_real_robot_timeout.py`.
 
 The per-task router described below (ACT / DP / SmolVLA families) is still
 supported, but this submission does not use it.

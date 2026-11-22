@@ -1,7 +1,7 @@
 {
   "schema_version": "robosyn.submission.v1",
-  "generated_at": "2026-11-10",
-  "note": "robosyn_team FINALS (real robot): one multi-task pi0.5 checkpoint for all ten tasks = weight average of four v2mix2 95k runs (seeds 45000/46000/49000/50000, C2L@74999 +20000 steps, 50% real / 50% sim v2mix2, real data time-scaled x2). usr_args.speed = 1.25 (human demo pace) for item_assembly/manipulate_pipette/sample_loading/water_pouring, 1.5 elsewhere; usr_args.runtime = chunk-seam smoothing (5), per-step joint limit 0.15 rad, 1000-step budget, stall watchdog, arm joints clipped to the simulation URDF limits (RoboSynChallenge 45d9b9c).",
+  "generated_at": "2026-11-22",
+  "note": "robosyn_team FINALS (real robot): one multi-task pi0.5 checkpoint for all ten tasks = weight average of four v2mix2 95k runs (seeds 45000/46000/49000/50000, C2L@74999 +20000 steps, 50% real / 50% sim v2mix2, real data time-scaled x2). usr_args.speed = 1.25 (human demo pace) for item_assembly/manipulate_pipette/sample_loading/water_pouring, 1.5 elsewhere; usr_args.runtime = chunk-seam smoothing (5), per-step joint limit 0.15 rad, 1000-step budget, stall watchdog, arm joints clipped to the simulation URDF limits (RoboSynChallenge 45d9b9c). 2026-11-22 correction: usr_args.runtime.episode_seconds = 540 (wall-clock budget per episode, see episode_clock.py) and a per-episode timing report.",
   "defaults": {
     "hf_revision": null,
     "checkpoint_marker": "config.json",
@@ -17,6 +17,7 @@
         "speed": 1.5,
         "runtime": {
           "step_budget": 1000,
+          "episode_seconds": 540,
           "min_attempt": 100,
           "seam_steps": 5,
           "max_joint_step": 0.15,
@@ -69,6 +70,7 @@
         "speed": 1.5,
         "runtime": {
           "step_budget": 1000,
+          "episode_seconds": 540,
           "min_attempt": 100,
           "seam_steps": 5,
           "max_joint_step": 0.15,
@@ -121,6 +123,7 @@
         "speed": 1.25,
         "runtime": {
           "step_budget": 1000,
+          "episode_seconds": 540,
           "min_attempt": 100,
           "seam_steps": 5,
           "max_joint_step": 0.15,
@@ -173,6 +176,7 @@
         "speed": 1.5,
         "runtime": {
           "step_budget": 1000,
+          "episode_seconds": 540,
           "min_attempt": 100,
           "seam_steps": 5,
           "max_joint_step": 0.15,
@@ -225,6 +229,7 @@
         "speed": 1.5,
         "runtime": {
           "step_budget": 1000,
+          "episode_seconds": 540,
           "min_attempt": 100,
           "seam_steps": 5,
           "max_joint_step": 0.15,
@@ -277,6 +282,7 @@
         "speed": 1.5,
         "runtime": {
           "step_budget": 1000,
+          "episode_seconds": 540,
           "min_attempt": 100,
           "seam_steps": 5,
           "max_joint_step": 0.15,
@@ -329,6 +335,7 @@
         "speed": 1.5,
         "runtime": {
           "step_budget": 1000,
+          "episode_seconds": 540,
           "min_attempt": 100,
           "seam_steps": 5,
           "max_joint_step": 0.15,
@@ -381,6 +388,7 @@
         "speed": 1.25,
         "runtime": {
           "step_budget": 1000,
+          "episode_seconds": 540,
           "min_attempt": 100,
           "seam_steps": 5,
           "max_joint_step": 0.15,
@@ -433,6 +441,7 @@
         "speed": 1.25,
         "runtime": {
           "step_budget": 1000,
+          "episode_seconds": 540,
           "min_attempt": 100,
           "seam_steps": 5,
           "max_joint_step": 0.15,
@@ -485,6 +494,7 @@
         "speed": 1.25,
         "runtime": {
           "step_budget": 1000,
+          "episode_seconds": 540,
           "min_attempt": 100,
           "seam_steps": 5,
           "max_joint_step": 0.15,
