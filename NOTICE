@@ -1,0 +1,22 @@
+PeaceVLA
+Copyright 2026 The PeaceVLA team (Wenhao Li, Kai Kang, Yurong Liu)
+
+This repository contains files derived from the following projects, each released under the
+Apache License 2.0:
+
+  RoboSynChallenge (https://github.com/EDEM-AI/RoboSynChallenge)
+    tools/official_replay/eval_policy_seedlist.py and eval_policy_openloop3.py are modified copies of
+    scripts/eval_policy.py.  The gym_config.json files under robosynvla/config/randomization/,
+    tools/sim_data_v2/ and tools/corrective_demos/configs/ are modified copies of the task
+    configurations.  tools/expert_retreat/action_config.retreat.json is a modified copy of
+    configs/handle_basket/action_config.json.
+
+  OpenPI (https://github.com/Physical-Intelligence/openpi), as shipped in RoboSynChallenge policy/pi05
+    robosynvla/patches/openpi_training_config.diff changes src/openpi/training/config.py.
+    policy/robosyn_team/pi05_runtime.py re-implements the inference path of the pi05 adapter.
+
+  EmbodiChain (https://github.com/DexForce/EmbodiChain)
+    The data generation and evaluation scripts call its simulator and scripted experts.
+
+The challenge data, the simulator assets and the model weights are not part of this repository and
+have their own terms.

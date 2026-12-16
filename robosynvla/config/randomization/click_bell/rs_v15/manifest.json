@@ -1,0 +1,11 @@
+{
+  "profile": "rs_v15",
+  "factors": {
+    "visual": 1.5,
+    "pose": 1.0,
+    "other": 1.0
+  },
+  "source": "upstream/configs/click_bell/random/gym_config.json",
+  "source_sha256": "c45efaece44c0542091328c4c0462ddb55128051ba83b350a4346558cd0bd1fe",
+  "note": "range-shift stress test: ranges of existing official random events rescaled about their centre; cam_high extrinsics untouched"
+}

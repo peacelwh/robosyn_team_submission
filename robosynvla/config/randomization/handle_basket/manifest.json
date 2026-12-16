@@ -1,0 +1,354 @@
+{
+  "schema_version": "robosyn.randomization_profiles.v1",
+  "task": "handle_basket",
+  "upstream_commit": "7503c7cb000bdf869cdba302e329724b3a223c75",
+  "base_clear_sha256": "43a02f3c7be18ad867a5d2d0f49b93c51713122fa02abbce9f7efb88eaa8c46e",
+  "base_random_sha256": "a974503920ff996dc64c3d89f93f8a8c2700ec175b5b2643682efd77da6301ae",
+  "robot_uid": "CobotMagic",
+  "core_events": [
+    "init_milk_pose",
+    "init_basket_pose",
+    "prepare_extra_attr",
+    "register_info_to_env"
+  ],
+  "unmatched_random_events_kept_as_core": [],
+  "factors": {
+    "light": [
+      "random_light"
+    ],
+    "camera": [
+      "random_camera_high_intrinsics",
+      "random_camera_high_extrinsics"
+    ],
+    "robot_init": [
+      "random_robot_init_eef_pose",
+      "random_robot_qpos"
+    ],
+    "material": [
+      "random_material",
+      "random_robot_material",
+      "random_plane_material",
+      "random_basket_material",
+      "random_milk_material"
+    ],
+    "material_scene": [
+      "random_material",
+      "random_plane_material"
+    ],
+    "material_robot": [
+      "random_robot_material"
+    ],
+    "material_object": [
+      "random_basket_material",
+      "random_milk_material"
+    ],
+    "distractor": [
+      "randomize_distractor_slots"
+    ]
+  },
+  "profiles": {
+    "full_random": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_basket_material",
+        "random_milk_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "55d6d703478aa9092431b028c7f7332bcb0c5fecd5613e9cbf9269ab9c867fe2",
+      "max_episodes": 100
+    },
+    "light_only": {
+      "events": [
+        "random_light",
+        "init_milk_pose",
+        "init_basket_pose",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "f392947d89bf334e721677cc76aba2a03d29bdad271c08ccd16a0f78df0f2eee",
+      "max_episodes": 100
+    },
+    "no_light": {
+      "events": [
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_basket_material",
+        "random_milk_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "20813803daa718aa726467c87a6ec84112b8ae88e68516d4b2491f077cfb769c",
+      "max_episodes": 100
+    },
+    "camera_only": {
+      "events": [
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "init_milk_pose",
+        "init_basket_pose",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "62f70bc2165e42e3b17b6bb761f425e47f9a724f191fbb23d7ca42b1e53315e4",
+      "max_episodes": 100
+    },
+    "no_camera": {
+      "events": [
+        "random_light",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_basket_material",
+        "random_milk_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "8fa1e0c6139c50d6412d57f946d8acc5884785fd53a68cd7dc3cb3176183da8e",
+      "max_episodes": 100
+    },
+    "robot_init_only": {
+      "events": [
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "init_milk_pose",
+        "init_basket_pose",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "6d87db7ca5b4c4c43921da02b624f4d66308e1f24fcb53ec955d57c99cdde9af",
+      "max_episodes": 100
+    },
+    "no_robot_init": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_basket_material",
+        "random_milk_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "c10c8c096fc37736eac4011751f7712f4172460bc8567dc547b4334a84a47f11",
+      "max_episodes": 100
+    },
+    "material_only": {
+      "events": [
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_basket_material",
+        "random_milk_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "1e3f8e7d6b6b55adb26025a3e18899f16c8f9c157aa9ebc4afc72ff554882589",
+      "max_episodes": 100
+    },
+    "no_material": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "init_milk_pose",
+        "init_basket_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "cf9f4a936962833dc7bc84cbe6a449326f04119ad23f68005364549cf8e6f375",
+      "max_episodes": 100
+    },
+    "material_scene_only": {
+      "events": [
+        "random_material",
+        "random_plane_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "b5c244e6ad8c10173ff0063e6b4e51820fd93978651fb25a6b12a0eee9985c3d",
+      "max_episodes": 100
+    },
+    "material_robot_only": {
+      "events": [
+        "random_robot_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "19bd6f0bfec1509a03d9b4a8f0ed34df5b687b0b66e9eb6733c0c6f68befcfd2",
+      "max_episodes": 100
+    },
+    "material_object_only": {
+      "events": [
+        "random_basket_material",
+        "random_milk_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "52ff5585ab38058f5fe7ed1980f054fceb49f512fea9cc92548f568c9587b725",
+      "max_episodes": 100
+    },
+    "distractor_only": {
+      "events": [
+        "init_milk_pose",
+        "init_basket_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "bf5f37f958019e04b1a1d4a08b9a21783b398e934da9f7fa90ea7a182471f044",
+      "max_episodes": 100
+    },
+    "no_distractor": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_basket_material",
+        "random_milk_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {},
+      "gym_config_sha256": "40eeb98ec23b6f480f9e3ae3ebd6d697084790d8f25fc0d5168ff662c2b06535",
+      "max_episodes": 100
+    },
+    "light_only_x1p5": {
+      "events": [
+        "random_light",
+        "init_milk_pose",
+        "init_basket_pose",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {
+        "light": 1.5
+      },
+      "gym_config_sha256": "34dfae75d1024a6d703c21846067b4dab45f4a21eda5e69971df4966d75788ad",
+      "max_episodes": 100
+    },
+    "full_random_light_x1p5": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_basket_material",
+        "random_milk_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {
+        "light": 1.5
+      },
+      "gym_config_sha256": "f820d2ea7f7dedf7aa1399ea5b42c8737599a542114e401693c773af5db5f3b0",
+      "max_episodes": 100
+    },
+    "camera_only_x1p5": {
+      "events": [
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "init_milk_pose",
+        "init_basket_pose",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {
+        "camera": 1.5
+      },
+      "gym_config_sha256": "456c831eb4cf2cb40c943c003ced96ec49fbae49df37b3bdbebf182276849c60",
+      "max_episodes": 100
+    },
+    "full_random_camera_x1p5": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_basket_material",
+        "random_milk_material",
+        "init_milk_pose",
+        "init_basket_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env"
+      ],
+      "widen": {
+        "camera": 1.5
+      },
+      "gym_config_sha256": "30d603b9032f496b3cf9d1c916274b05aceae97a78c72e5ed8286c438d494d86",
+      "max_episodes": 100
+    }
+  },
+  "note": "Profiles are local synthesis/stress-test configurations derived from the public random config; they are not the organisers' hidden evaluation parameters."
+}

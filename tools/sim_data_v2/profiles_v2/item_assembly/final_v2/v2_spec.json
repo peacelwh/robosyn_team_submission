@@ -1,0 +1,95 @@
+{
+ "task": "item_assembly",
+ "profile": "final_v2",
+ "base": "organizers' configs/<task>/random/gym_config.json (bundle_data)",
+ "generator": "make_v2_profiles.py",
+ "spec": {
+  "scale": {
+   "guijiao1": [
+    [
+     1.0,
+     0.9,
+     0.9
+    ],
+    [
+     1.0,
+     1.1,
+     1.1
+    ]
+   ],
+   "guijiao2": [
+    [
+     1.0,
+     0.9,
+     0.9
+    ],
+    [
+     1.0,
+     1.1,
+     1.1
+    ]
+   ]
+  },
+  "near": [
+   {
+    "asset": "atomic_pen",
+    "xy": [
+     [
+      0.72,
+      -0.4
+     ],
+     [
+      0.95,
+      -0.1
+     ]
+    ],
+    "avoid": [
+     "guijiao1",
+     "guijiao2"
+    ],
+    "d": 0.13,
+    "p": 0.7
+   },
+   {
+    "asset": "the_pen",
+    "xy": [
+     [
+      0.68,
+      0.1
+     ],
+     [
+      0.95,
+      0.4
+     ]
+    ],
+    "avoid": [
+     "guijiao1",
+     "guijiao2"
+    ],
+    "d": 0.13,
+    "p": 0.6
+   }
+  ]
+ },
+ "changes": [
+  "random_light: mode interval/10 steps -> reset (once per episode)",
+  "random_material: mode interval/10 steps -> reset (once per episode)",
+  "random_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_robot_material: mode interval/10 steps -> reset (once per episode)",
+  "random_robot_material: + solid_texture_count 256 (default palette 32)",
+  "random_plane_material: mode interval/10 steps -> reset (once per episode)",
+  "random_plane_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_guijiao1_material: mode interval/10 steps -> reset (once per episode)",
+  "random_guijiao1_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_guijiao2_material: mode interval/10 steps -> reset (once per episode)",
+  "random_guijiao2_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "v2_scale_guijiao1: new; body_scale [1.8, 1.7, 1.7] x U[1.0, 0.9, 0.9]..[1.0, 1.1, 1.1] (per mesh axis) -> [[1.8, 1.53, 1.53], [1.8, 1.87, 1.87]]",
+  "v2_scale_guijiao2: new; body_scale [2.1, 2, 2] x U[1.0, 0.9, 0.9]..[1.0, 1.1, 1.1] (per mesh axis) -> [[2.1, 1.8, 1.8], [2.1, 2.2, 2.2]]",
+  "v2_near0_atomic_pen: new slot distractor_s0 = pen 15x1.2x0.9 cm, xy [0.72,-0.4]..[0.95,-0.1] z 0.837, appear p=0.7, >= 0.13 m from ['guijiao1', 'guijiao2'], yaw U[-180,180]",
+  "v2_near0_atomic_pen_scale: pool object distractor_pool_000_atomic_pen_centered body_scale x U[0.8,1.2] per axis",
+  "v2_near0_atomic_pen_material: pool object material p_original 0.2 / library 0.4 / solid 0.4",
+  "v2_near1_the_pen: new slot distractor_s1 = pen 14x1.5x1.5 cm, xy [0.68,0.1]..[0.95,0.4] z 0.84, appear p=0.6, >= 0.13 m from ['guijiao1', 'guijiao2'], yaw U[-180,180]",
+  "v2_near1_the_pen_scale: pool object distractor_pool_000_the_pen body_scale x U[0.8,1.2] per axis",
+  "v2_near1_the_pen_material: pool object material p_original 0.2 / library 0.4 / solid 0.4"
+ ]
+}

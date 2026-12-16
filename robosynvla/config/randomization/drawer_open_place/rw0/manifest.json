@@ -1,0 +1,6 @@
+{
+  "profile": "rw0",
+  "source": "upstream/configs/drawer_open_place/random/gym_config.json",
+  "source_sha256": "414752051d680ab00da25221e72af2f6087027ee153231a0689ee65bb357acce",
+  "note": "verbatim official random config; only dataset save_path changed (parallel collection worker)"
+}

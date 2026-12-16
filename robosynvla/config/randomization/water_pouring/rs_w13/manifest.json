@@ -1,0 +1,11 @@
+{
+  "profile": "rs_w13",
+  "factors": {
+    "visual": 1.3,
+    "pose": 1.3,
+    "other": 1.3
+  },
+  "source": "upstream/configs/water_pouring/random/gym_config.json",
+  "source_sha256": "053234c840893ce81d8d1d610c57c82e143fa2da83d5c3ba2da8d80a9d5e41dd",
+  "note": "range-shift stress test: ranges of existing official random events rescaled about their centre; cam_high extrinsics untouched"
+}

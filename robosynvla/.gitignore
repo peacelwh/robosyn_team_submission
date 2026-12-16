@@ -1,0 +1,15 @@
+.conda/
+.venv/
+artifacts/
+checkpoints/
+data/
+logs/
+runs/
+reports/generated/
+*.log
+__pycache__/
+*.pyc
+
+# These are independently versioned upstream repositories.
+upstream/
+EmbodiChain/

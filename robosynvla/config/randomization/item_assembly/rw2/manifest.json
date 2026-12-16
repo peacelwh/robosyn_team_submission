@@ -1,0 +1,6 @@
+{
+  "profile": "rw2",
+  "source": "upstream/configs/item_assembly/random/gym_config.json",
+  "source_sha256": "e7549da15d78565b8f81cdb34685a423db01077a52f6609d513b4a428cc31237",
+  "note": "verbatim official random config; only dataset save_path changed (parallel collection worker)"
+}

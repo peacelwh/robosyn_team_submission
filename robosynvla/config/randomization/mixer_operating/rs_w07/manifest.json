@@ -1,0 +1,11 @@
+{
+  "profile": "rs_w07",
+  "factors": {
+    "visual": 0.7,
+    "pose": 0.7,
+    "other": 0.7
+  },
+  "source": "upstream/configs/mixer_operating/random/gym_config.json",
+  "source_sha256": "2a98d1ef55a8d28d1a972588026edc177a88481d8798bb7fc1439c22ed13d054",
+  "note": "range-shift stress test: ranges of existing official random events rescaled about their centre; cam_high extrinsics untouched"
+}

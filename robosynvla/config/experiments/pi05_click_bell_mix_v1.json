@@ -1,0 +1,460 @@
+{
+  "extra_args": [
+    "--num-train-steps",
+    "30000",
+    "--no-wandb-enabled"
+  ],
+  "gpu_ids": "0,1",
+  "jobs": [
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "1000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "sim",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "sim",
+        "ROBOSYN_MODEL_NAME": "click_bell_sim_seed1000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_sim_seed1000",
+        "ROBOSYN_TRAIN_SEED": "1000"
+      },
+      "index": 0,
+      "model_name": "click_bell_sim_seed1000",
+      "real_ratio": 0.0,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_sim_seed1000",
+      "training_seed": 1000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "2000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "sim",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "sim",
+        "ROBOSYN_MODEL_NAME": "click_bell_sim_seed2000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_sim_seed2000",
+        "ROBOSYN_TRAIN_SEED": "2000"
+      },
+      "index": 1,
+      "model_name": "click_bell_sim_seed2000",
+      "real_ratio": 0.0,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_sim_seed2000",
+      "training_seed": 2000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "3000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "sim",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "sim",
+        "ROBOSYN_MODEL_NAME": "click_bell_sim_seed3000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_sim_seed3000",
+        "ROBOSYN_TRAIN_SEED": "3000"
+      },
+      "index": 2,
+      "model_name": "click_bell_sim_seed3000",
+      "real_ratio": 0.0,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_sim_seed3000",
+      "training_seed": 3000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "1000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.01",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p01_seed1000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p01_seed1000",
+        "ROBOSYN_TRAIN_SEED": "1000"
+      },
+      "index": 3,
+      "model_name": "click_bell_real0p01_seed1000",
+      "real_ratio": 0.01,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p01_seed1000",
+      "training_seed": 1000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "2000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.01",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p01_seed2000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p01_seed2000",
+        "ROBOSYN_TRAIN_SEED": "2000"
+      },
+      "index": 4,
+      "model_name": "click_bell_real0p01_seed2000",
+      "real_ratio": 0.01,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p01_seed2000",
+      "training_seed": 2000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "3000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.01",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p01_seed3000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p01_seed3000",
+        "ROBOSYN_TRAIN_SEED": "3000"
+      },
+      "index": 5,
+      "model_name": "click_bell_real0p01_seed3000",
+      "real_ratio": 0.01,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p01_seed3000",
+      "training_seed": 3000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "1000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.05",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p05_seed1000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p05_seed1000",
+        "ROBOSYN_TRAIN_SEED": "1000"
+      },
+      "index": 6,
+      "model_name": "click_bell_real0p05_seed1000",
+      "real_ratio": 0.05,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p05_seed1000",
+      "training_seed": 1000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "2000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.05",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p05_seed2000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p05_seed2000",
+        "ROBOSYN_TRAIN_SEED": "2000"
+      },
+      "index": 7,
+      "model_name": "click_bell_real0p05_seed2000",
+      "real_ratio": 0.05,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p05_seed2000",
+      "training_seed": 2000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "3000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.05",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p05_seed3000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p05_seed3000",
+        "ROBOSYN_TRAIN_SEED": "3000"
+      },
+      "index": 8,
+      "model_name": "click_bell_real0p05_seed3000",
+      "real_ratio": 0.05,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p05_seed3000",
+      "training_seed": 3000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "1000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.1",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p1_seed1000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p1_seed1000",
+        "ROBOSYN_TRAIN_SEED": "1000"
+      },
+      "index": 9,
+      "model_name": "click_bell_real0p1_seed1000",
+      "real_ratio": 0.1,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p1_seed1000",
+      "training_seed": 1000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "2000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.1",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p1_seed2000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p1_seed2000",
+        "ROBOSYN_TRAIN_SEED": "2000"
+      },
+      "index": 10,
+      "model_name": "click_bell_real0p1_seed2000",
+      "real_ratio": 0.1,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p1_seed2000",
+      "training_seed": 2000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "3000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.1",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p1_seed3000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p1_seed3000",
+        "ROBOSYN_TRAIN_SEED": "3000"
+      },
+      "index": 11,
+      "model_name": "click_bell_real0p1_seed3000",
+      "real_ratio": 0.1,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p1_seed3000",
+      "training_seed": 3000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "1000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.2",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p2_seed1000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p2_seed1000",
+        "ROBOSYN_TRAIN_SEED": "1000"
+      },
+      "index": 12,
+      "model_name": "click_bell_real0p2_seed1000",
+      "real_ratio": 0.2,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p2_seed1000",
+      "training_seed": 1000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "2000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.2",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p2_seed2000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p2_seed2000",
+        "ROBOSYN_TRAIN_SEED": "2000"
+      },
+      "index": 13,
+      "model_name": "click_bell_real0p2_seed2000",
+      "real_ratio": 0.2,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p2_seed2000",
+      "training_seed": 2000
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/train.sh",
+        "pi05",
+        "click_bell",
+        "0,1",
+        "--seed",
+        "3000",
+        "--num-train-steps",
+        "30000",
+        "--no-wandb-enabled"
+      ],
+      "data_domain": "mixed",
+      "environment": {
+        "ROBOSYN_DATA_DOMAIN": "mixed",
+        "ROBOSYN_MIX_REAL_RATIO": "0.2",
+        "ROBOSYN_MODEL_NAME": "click_bell_real0p2_seed3000",
+        "ROBOSYN_REAL_SPLIT_SEED": "1000",
+        "ROBOSYN_TRAIN_RUN_ID": "pi05_click_bell_mix_v1_real0p2_seed3000",
+        "ROBOSYN_TRAIN_SEED": "3000"
+      },
+      "index": 14,
+      "model_name": "click_bell_real0p2_seed3000",
+      "real_ratio": 0.2,
+      "real_split_seed": 1000,
+      "run_id": "pi05_click_bell_mix_v1_real0p2_seed3000",
+      "training_seed": 3000
+    }
+  ],
+  "matrix_id": "pi05_click_bell_mix_v1",
+  "plan_sha256": "62ec4b535b72b209f7214b254cbc0259da1dfafdb503e00277b8ffbd1f29c9e1",
+  "policy": "pi05",
+  "ratios": [
+    0.0,
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "real_split_seed": 1000,
+  "schema_version": "robosyn.train_matrix.v1",
+  "task": "click_bell",
+  "training_seeds": [
+    1000,
+    2000,
+    3000
+  ]
+}

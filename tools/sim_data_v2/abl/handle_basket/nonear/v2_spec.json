@@ -1,0 +1,76 @@
+{
+ "task": "handle_basket",
+ "profile": "nonear",
+ "base": "organizers' configs/<task>/random/gym_config.json (bundle_data)",
+ "generator": "make_v2_profiles.py",
+ "spec": {
+  "scale": {
+   "milk": [
+    [
+     0.8,
+     0.8,
+     0.8
+    ],
+    [
+     1.25,
+     1.25,
+     1.25
+    ]
+   ]
+  },
+  "near": [
+   {
+    "asset": "cuboid",
+    "xy": [
+     [
+      0.5,
+      0.15
+     ],
+     [
+      0.92,
+      0.45
+     ]
+    ],
+    "avoid": [
+     "milk",
+     "basket"
+    ],
+    "d": 0.11,
+    "p": 0.7
+   },
+   {
+    "asset": "beaker",
+    "xy": [
+     [
+      0.5,
+      0.15
+     ],
+     [
+      0.92,
+      0.45
+     ]
+    ],
+    "avoid": [
+     "milk",
+     "basket"
+    ],
+    "d": 0.11,
+    "p": 0.6
+   }
+  ]
+ },
+ "changes": [
+  "random_light: mode interval/10 steps -> reset (once per episode)",
+  "random_material: mode interval/10 steps -> reset (once per episode)",
+  "random_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_robot_material: mode interval/10 steps -> reset (once per episode)",
+  "random_robot_material: + solid_texture_count 256 (default palette 32)",
+  "random_plane_material: mode interval/10 steps -> reset (once per episode)",
+  "random_plane_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_basket_material: mode interval/10 steps -> reset (once per episode)",
+  "random_basket_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_milk_material: mode interval/10 steps -> reset (once per episode)",
+  "random_milk_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "v2_scale_milk: new; body_scale [0.0066, 0.0067, 0.0066] x U[0.8, 0.8, 0.8]..[1.25, 1.25, 1.25] (per mesh axis) -> [[0.00528, 0.00536, 0.00528], [0.00825, 0.008375, 0.00825]]"
+ ]
+}

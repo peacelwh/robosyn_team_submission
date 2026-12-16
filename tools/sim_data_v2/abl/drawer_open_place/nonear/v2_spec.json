@@ -1,0 +1,78 @@
+{
+ "task": "drawer_open_place",
+ "profile": "nonear",
+ "base": "organizers' configs/<task>/random/gym_config.json (bundle_data)",
+ "generator": "make_v2_profiles.py",
+ "spec": {
+  "scale": {
+   "duck": [
+    [
+     0.8,
+     0.8,
+     0.8
+    ],
+    [
+     1.2,
+     1.2,
+     1.2
+    ]
+   ]
+  },
+  "near": [
+   {
+    "asset": "apple",
+    "xy": [
+     [
+      0.4,
+      0.25
+     ],
+     [
+      0.88,
+      0.45
+     ]
+    ],
+    "avoid": [
+     "duck",
+     "drawer"
+    ],
+    "d": 0.1,
+    "p": 0.7
+   },
+   {
+    "asset": "cuboid",
+    "xy": [
+     [
+      0.4,
+      0.25
+     ],
+     [
+      0.88,
+      0.45
+     ]
+    ],
+    "avoid": [
+     "duck",
+     "drawer"
+    ],
+    "d": 0.1,
+    "p": 0.5
+   }
+  ]
+ },
+ "changes": [
+  "random_light: mode interval/10 steps -> reset (once per episode)",
+  "random_material: mode interval/10 steps -> reset (once per episode)",
+  "random_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_robot_material: mode interval/10 steps -> reset (once per episode)",
+  "random_robot_material: + solid_texture_count 256 (default palette 32)",
+  "random_plane_material: mode interval/10 steps -> reset (once per episode)",
+  "random_plane_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_duck_material: mode interval/10 steps -> reset (once per episode)",
+  "random_duck_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_drawer_material: mode interval/10 steps -> reset (once per episode)",
+  "random_drawer_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_drawer_background_material: mode interval/10 steps -> reset (once per episode)",
+  "random_drawer_background_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "v2_scale_duck: new; body_scale [0.8, 0.8, 0.8] x U[0.8, 0.8, 0.8]..[1.2, 1.2, 1.2] (per mesh axis) -> [[0.64, 0.64, 0.64], [0.96, 0.96, 0.96]]"
+ ]
+}

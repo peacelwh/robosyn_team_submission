@@ -1,0 +1,392 @@
+{
+  "schema_version": "robosyn.randomization_profiles.v1",
+  "task": "item_assembly",
+  "upstream_commit": "7503c7cb000bdf869cdba302e329724b3a223c75",
+  "base_clear_sha256": "dc73e164d0c6d3fec3dff4ae40d4c6b4fabe3f5a48f223c591816a85baee3ceb",
+  "base_random_sha256": "e7549da15d78565b8f81cdb34685a423db01077a52f6609d513b4a428cc31237",
+  "robot_uid": "CobotMagic",
+  "core_events": [
+    "init_guijiao1_pose",
+    "init_guijiao2_pose",
+    "prepare_extra_attr",
+    "register_info_to_env",
+    "attach_guijiao",
+    "detach_guijiao"
+  ],
+  "unmatched_random_events_kept_as_core": [],
+  "factors": {
+    "light": [
+      "random_light"
+    ],
+    "camera": [
+      "random_camera_high_intrinsics",
+      "random_camera_high_extrinsics"
+    ],
+    "robot_init": [
+      "random_robot_init_eef_pose",
+      "random_robot_qpos"
+    ],
+    "material": [
+      "random_material",
+      "random_robot_material",
+      "random_plane_material",
+      "random_guijiao1_material",
+      "random_guijiao2_material"
+    ],
+    "material_scene": [
+      "random_material",
+      "random_plane_material"
+    ],
+    "material_robot": [
+      "random_robot_material"
+    ],
+    "material_object": [
+      "random_guijiao1_material",
+      "random_guijiao2_material"
+    ],
+    "distractor": [
+      "randomize_distractor_slots"
+    ]
+  },
+  "profiles": {
+    "full_random": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_guijiao1_material",
+        "random_guijiao2_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "3134ab42e9aca535371f07c87346baca669681809002411db3f9d7c7cba407f7",
+      "max_episodes": 100
+    },
+    "light_only": {
+      "events": [
+        "random_light",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "7633eff2b23310d9512245d0ba005297178653483e160f59f6156e3b0b0a48d4",
+      "max_episodes": 100
+    },
+    "no_light": {
+      "events": [
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_guijiao1_material",
+        "random_guijiao2_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "309e488abaf5cae2ef4854620d94106b64c1f88c924c37405b3af6dd026f8986",
+      "max_episodes": 100
+    },
+    "camera_only": {
+      "events": [
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "455a92015412c44b18470c71a4e12a759008da7131cfd7ff93805a0eba0f6cf7",
+      "max_episodes": 100
+    },
+    "no_camera": {
+      "events": [
+        "random_light",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_guijiao1_material",
+        "random_guijiao2_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "cd4ec89a0224d8da55d44810becd47ecff6d4db3348c5adb114390c4874ce34f",
+      "max_episodes": 100
+    },
+    "robot_init_only": {
+      "events": [
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "efcd60d7b3a6af714a69445fb58654ea370bf7fb2460833e391057ad2c0ab1e2",
+      "max_episodes": 100
+    },
+    "no_robot_init": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_guijiao1_material",
+        "random_guijiao2_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "91b24c64b69cc667968729b4450f031320101ee5cf1bf7bca8d3dae83006b2e2",
+      "max_episodes": 100
+    },
+    "material_only": {
+      "events": [
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_guijiao1_material",
+        "random_guijiao2_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "a1b9f5c9126ab076ff698d0d1ac6eee84197b8e0a44e07ed81c3944cf895cf44",
+      "max_episodes": 100
+    },
+    "no_material": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "e9759cbeeed39b3b7bd11460dd91836cbf3d50d0ffe115a91afae34e82735d13",
+      "max_episodes": 100
+    },
+    "material_scene_only": {
+      "events": [
+        "random_material",
+        "random_plane_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "b9fdf869f0b334dd4acdcd08f2842324d8d26a0e3b7437c54e235237e12b679a",
+      "max_episodes": 100
+    },
+    "material_robot_only": {
+      "events": [
+        "random_robot_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "f8493f47ac874570be5d8ae5bd8dec57d106bfaa22c08194cc5c41c57153c303",
+      "max_episodes": 100
+    },
+    "material_object_only": {
+      "events": [
+        "random_guijiao1_material",
+        "random_guijiao2_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "63955e078db3a84c53f24663e5b7a84c38a4afe1fb2ccc8c68b607856957f061",
+      "max_episodes": 100
+    },
+    "distractor_only": {
+      "events": [
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "7df81ab9cbbe82866690b43637a730f9e911e84bc751d3b1f19e504010dac807",
+      "max_episodes": 100
+    },
+    "no_distractor": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_guijiao1_material",
+        "random_guijiao2_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {},
+      "gym_config_sha256": "7324503c3dcbf4da0a6efd3b1f2d21af2e54fb58741ee83c1383a29f4b9c69d0",
+      "max_episodes": 100
+    },
+    "light_only_x1p5": {
+      "events": [
+        "random_light",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {
+        "light": 1.5
+      },
+      "gym_config_sha256": "4e64873d365298a69315063e45947e7952002e56764cad64491eea5ac2148211",
+      "max_episodes": 100
+    },
+    "full_random_light_x1p5": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_guijiao1_material",
+        "random_guijiao2_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {
+        "light": 1.5
+      },
+      "gym_config_sha256": "902ec38e26b705dec3d7f1f720482d08b635010b05982da7fc50ee73bc78b03d",
+      "max_episodes": 100
+    },
+    "camera_only_x1p5": {
+      "events": [
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {
+        "camera": 1.5
+      },
+      "gym_config_sha256": "90ba562ca423a4bf4ca9bd1753f5e842bf47426062bd961e4c6cebfbf7d3dec1",
+      "max_episodes": 100
+    },
+    "full_random_camera_x1p5": {
+      "events": [
+        "random_light",
+        "random_camera_high_intrinsics",
+        "random_camera_high_extrinsics",
+        "random_robot_init_eef_pose",
+        "random_robot_qpos",
+        "random_material",
+        "random_robot_material",
+        "random_plane_material",
+        "random_guijiao1_material",
+        "random_guijiao2_material",
+        "init_guijiao1_pose",
+        "init_guijiao2_pose",
+        "randomize_distractor_slots",
+        "prepare_extra_attr",
+        "register_info_to_env",
+        "attach_guijiao",
+        "detach_guijiao"
+      ],
+      "widen": {
+        "camera": 1.5
+      },
+      "gym_config_sha256": "36e11d73093069ef60d889590868b444a71414a3c1c4d03dc20cbb9b94c05b85",
+      "max_episodes": 100
+    }
+  },
+  "note": "Profiles are local synthesis/stress-test configurations derived from the public random config; they are not the organisers' hidden evaluation parameters."
+}

@@ -1,0 +1,732 @@
+--- action_config.orig.json	2026-10-30 05:31:20.697439579 +0800
++++ action_config.retreat.json	2026-10-30 05:34:35.609398783 +0800
+@@ -172,8 +172,11 @@
+                                         "name": "is_qpos_flip",
+                                         "kwargs": {
+                                             "qpos_ref": "env.affordance_datas['left_arm_init_qpos']",
+-                                            "qpos_ids": [3, 4],
+-                                            "threshold":3.455751918948773,
++                                            "qpos_ids": [
++                                                3,
++                                                4
++                                            ],
++                                            "threshold": 3.455751918948773,
+                                             "mode": "delta",
+                                             "return_inverse": true
+                                         }
+@@ -192,68 +195,68 @@
+                             {
+                                 "src_key": "left_arm_milk_grasp_pose",
+                                 "dst_key": "left_arm_milk_pre1_grasp_pose",
+-                        "valid_funcs_name_kwargs_proc": [
+-                            {
+-                                "name": "no_validation",
+-                                "kwargs": {},
+-                                "pass_processes": [
+-                                    {
+-                                        "name": "get_rotated_pose",
+-                                        "kwargs": {
+-                                            "rot_angle": 0,
+-                                            "rot_axis": "y",
+-                                            "mode": "intrinsic",
+-                                            "degrees": true
+-                                        }
+-                                    },
++                                "valid_funcs_name_kwargs_proc": [
+                                     {
+-                                        "name": "get_offset_pose",
+-                                        "kwargs": {
+-                                            "offset_value": -0.05,
+-                                            "direction": "z",
+-                                            "mode": "intrinsic"
+-                                        }
++                                        "name": "no_validation",
++                                        "kwargs": {},
++                                        "pass_processes": [
++                                            {
++                                                "name": "get_rotated_pose",
++                                                "kwargs": {
++                                                    "rot_angle": 0,
++                                                    "rot_axis": "y",
++                                                    "mode": "intrinsic",
++                                                    "degrees": true
++                                                }
++                                            },
++                                            {
++                                                "name": "get_offset_pose",
++                                                "kwargs": {
++                                                    "offset_value": -0.05,
++                                                    "direction": "z",
++                                                    "mode": "intrinsic"
++                                                }
++                                            }
++                                        ]
+                                     }
+                                 ]
+-                            }
+-                        ]
+                             },
+                             {
+                                 "src_key": "left_arm_milk_pre1_grasp_pose",
+                                 "dst_key": "left_arm_milk_pre1_grasp_qpos",
+                                 "valid_funcs_name_kwargs_proc": [
+                                     {
+-                                "name": "get_ik_ret",
+-                                "kwargs": {
+-                                    "ik_func": "env.action_bank_compute_ik",
+-                                    "qpos_seed": "env.affordance_datas['left_arm_milk_grasp_qpos']",
+-                                    "control_part": "left_arm"
+-                                },
+-                                "pass_processes": [
+-                                    {
+-                                        "name": "get_ik_qpos",
++                                        "name": "get_ik_ret",
+                                         "kwargs": {
+                                             "ik_func": "env.action_bank_compute_ik",
+                                             "qpos_seed": "env.affordance_datas['left_arm_milk_grasp_qpos']",
+                                             "control_part": "left_arm"
++                                        },
++                                        "pass_processes": [
++                                            {
++                                                "name": "get_ik_qpos",
++                                                "kwargs": {
++                                                    "ik_func": "env.action_bank_compute_ik",
++                                                    "qpos_seed": "env.affordance_datas['left_arm_milk_grasp_qpos']",
++                                                    "control_part": "left_arm"
++                                                }
++                                            }
++                                        ]
++                                    },
++                                    {
++                                        "name": "is_qpos_flip",
++                                        "kwargs": {
++                                            "qpos_ref": "env.affordance_datas['left_arm_init_qpos']",
++                                            "qpos_ids": "env.agent_qpos_flip_ids",
++                                            "threshold": "env.agent_qpos_flip_threshold",
++                                            "mode": "env.agent_qpos_flip_mode",
++                                            "return_inverse": true
+                                         }
+                                     }
+                                 ]
+-                            },
+-                            {
+-                                "name": "is_qpos_flip",
+-                                "kwargs": {
+-                                    "qpos_ref": "env.affordance_datas['left_arm_init_qpos']",
+-                                    "qpos_ids": "env.agent_qpos_flip_ids",
+-                                    "threshold": "env.agent_qpos_flip_threshold",
+-                                    "mode": "env.agent_qpos_flip_mode",
+-                                    "return_inverse": true
+-                                }
+                             }
+                         ]
+                     }
+-                ]
+-            }
+                 }
+             },
+             {
+@@ -265,21 +268,21 @@
+                                 "src_key": "left_arm_milk_grasp_pose",
+                                 "dst_key": "left_arm_milk_lift_pose",
+                                 "valid_funcs_name_kwargs_proc": [
+-                                {
+-                                "name": "no_validation",
+-                                "kwargs": {},
+-                                "pass_processes": [
+-                                    {
+-                                        "name": "get_offset_pose",
+-                                        "kwargs": {
+-                                            "offset_value": 0.15,
+-                                            "direction": "z",
+-                                            "mode": "extrinsic"
+-                                        }
++                                    {
++                                        "name": "no_validation",
++                                        "kwargs": {},
++                                        "pass_processes": [
++                                            {
++                                                "name": "get_offset_pose",
++                                                "kwargs": {
++                                                    "offset_value": 0.15,
++                                                    "direction": "z",
++                                                    "mode": "extrinsic"
++                                                }
++                                            }
++                                        ]
+                                     }
+                                 ]
+-                                }
+-                            ]
+                             },
+                             {
+                                 "src_key": "left_arm_milk_lift_pose",
+@@ -374,7 +377,6 @@
+                                                     "degrees": true
+                                                 }
+                                             }
+-
+                                         ]
+                                     }
+                                 ]
+@@ -384,37 +386,37 @@
+                                 "dst_key": "left_arm_milk_move_basket_qpos",
+                                 "valid_funcs_name_kwargs_proc": [
+                                     {
+-                                "name": "get_ik_ret",
+-                                "kwargs": {
+-                                    "ik_func": "env.action_bank_compute_ik",
+-                                    "qpos_seed": "env.affordance_datas['left_arm_milk_lift_qpos']",
+-                                    "control_part": "left_arm"
+-                                },
+-                                "pass_processes": [
+-                                    {
+-                                        "name": "get_ik_qpos",
++                                        "name": "get_ik_ret",
+                                         "kwargs": {
+                                             "ik_func": "env.action_bank_compute_ik",
+                                             "qpos_seed": "env.affordance_datas['left_arm_milk_lift_qpos']",
+                                             "control_part": "left_arm"
++                                        },
++                                        "pass_processes": [
++                                            {
++                                                "name": "get_ik_qpos",
++                                                "kwargs": {
++                                                    "ik_func": "env.action_bank_compute_ik",
++                                                    "qpos_seed": "env.affordance_datas['left_arm_milk_lift_qpos']",
++                                                    "control_part": "left_arm"
++                                                }
++                                            }
++                                        ]
++                                    },
++                                    {
++                                        "name": "is_qpos_flip",
++                                        "kwargs": {
++                                            "qpos_ref": "env.affordance_datas['left_arm_init_qpos']",
++                                            "qpos_ids": "env.agent_qpos_flip_ids",
++                                            "threshold": "env.agent_qpos_flip_threshold",
++                                            "mode": "env.agent_qpos_flip_mode",
++                                            "return_inverse": true
+                                         }
+                                     }
+                                 ]
+-                            },
+-                            {
+-                                "name": "is_qpos_flip",
+-                                "kwargs": {
+-                                    "qpos_ref": "env.affordance_datas['left_arm_init_qpos']",
+-                                    "qpos_ids": "env.agent_qpos_flip_ids",
+-                                    "threshold": "env.agent_qpos_flip_threshold",
+-                                    "mode": "env.agent_qpos_flip_mode",
+-                                    "return_inverse": true
+-                                }
+                             }
+                         ]
+                     }
+-                ]
+-            }
+                 }
+             },
+             {
+@@ -481,6 +483,69 @@
+                 }
+             },
+             {
++                "left_arm_milk_retreat_up_qpos": {
++                    "name": "generate_affordances_from_src",
++                    "kwargs": {
++                        "affordance_infos": [
++                            {
++                                "src_key": "left_arm_milk_place_pose",
++                                "dst_key": "left_arm_milk_retreat_up_pose",
++                                "valid_funcs_name_kwargs_proc": [
++                                    {
++                                        "name": "no_validation",
++                                        "kwargs": {},
++                                        "pass_processes": [
++                                            {
++                                                "name": "get_offset_pose",
++                                                "kwargs": {
++                                                    "offset_value": 0.08,
++                                                    "direction": "z",
++                                                    "mode": "extrinsic"
++                                                }
++                                            }
++                                        ]
++                                    }
++                                ]
++                            },
++                            {
++                                "src_key": "left_arm_milk_retreat_up_pose",
++                                "dst_key": "left_arm_milk_retreat_up_qpos",
++                                "valid_funcs_name_kwargs_proc": [
++                                    {
++                                        "name": "get_ik_ret",
++                                        "kwargs": {
++                                            "ik_func": "env.action_bank_compute_ik",
++                                            "qpos_seed": "env.affordance_datas['left_arm_milk_place_qpos']",
++                                            "control_part": "left_arm"
++                                        },
++                                        "pass_processes": [
++                                            {
++                                                "name": "get_ik_qpos",
++                                                "kwargs": {
++                                                    "ik_func": "env.action_bank_compute_ik",
++                                                    "qpos_seed": "env.affordance_datas['left_arm_milk_place_qpos']",
++                                                    "control_part": "left_arm"
++                                                }
++                                            }
++                                        ]
++                                    },
++                                    {
++                                        "name": "is_qpos_flip",
++                                        "kwargs": {
++                                            "qpos_ref": "env.affordance_datas['left_arm_init_qpos']",
++                                            "qpos_ids": "env.agent_qpos_flip_ids",
++                                            "threshold": "env.agent_qpos_flip_threshold",
++                                            "mode": "env.agent_qpos_flip_mode",
++                                            "return_inverse": true
++                                        }
++                                    }
++                                ]
++                            }
++                        ]
++                    }
++                }
++            },
++            {
+                 "left_arm_final_monitor_qpos": {
+                     "name": "generate_affordances_from_src",
+                     "kwargs": {
+@@ -496,7 +561,10 @@
+                                             {
+                                                 "name": "get_replaced_pose",
+                                                 "kwargs": {
+-                                                    "pose_replace_value": [0.5, 0.25],
++                                                    "pose_replace_value": [
++                                                        0.5,
++                                                        0.25
++                                                    ],
+                                                     "axis_str_replace": "xy"
+                                                 }
+                                             },
+@@ -578,7 +646,6 @@
+                                 ]
+                             }
+                         ]
+-
+                     }
+                 }
+             },
+@@ -758,7 +825,7 @@
+                                 "src_key": "right_arm_basket_grasp_pose",
+                                 "dst_key": "right_arm_basket_lift_pose",
+                                 "valid_funcs_name_kwargs_proc": [
+-                                {
++                                    {
+                                         "name": "no_validation",
+                                         "kwargs": {},
+                                         "pass_processes": [
+@@ -854,7 +921,10 @@
+                                             {
+                                                 "name": "get_replaced_pose",
+                                                 "kwargs": {
+-                                                    "pose_replace_value": [0.6, 0.1],
++                                                    "pose_replace_value": [
++                                                        0.6,
++                                                        0.1
++                                                    ],
+                                                     "axis_str_replace": "xy"
+                                                 }
+                                             },
+@@ -949,173 +1019,203 @@
+     },
+     "edge": {
+         "left_arm": [
+-          {
+-              "left_init_to_grasp_pre1": {
+-                "src": "left_arm_init_qpos",
+-                "sink": "left_arm_milk_pre1_grasp_qpos",
+-                "duration": 30,
+-                "name": "plan_trajectory",
+-                "kwargs": {
+-                  "agent_uid": "left_arm",
+-                  "keypose_names": [
+-                    "left_arm_init_qpos",
+-                    "left_arm_milk_pre1_grasp_qpos"
+-                  ]
+-                }
+-              }
+-          },
+-          {
+-              "left_pre1_to_grasp": {
+-                "src": "left_arm_milk_pre1_grasp_qpos",
+-                "sink": "left_arm_milk_grasp_qpos",
+-                "duration": 15,
+-                "name": "plan_trajectory",
+-                "kwargs": {
+-                  "agent_uid": "left_arm",
+-                  "keypose_names": [
+-                    "left_arm_milk_pre1_grasp_qpos",
+-                    "left_arm_milk_grasp_qpos"
+-                  ]
+-                }
+-              }
+-          },
+-          {
+-              "left_grasp_to_lift": {
+-                  "src": "left_arm_milk_grasp_qpos",
+-                  "sink": "left_arm_milk_lift_qpos",
+-                  "duration": 24,
+-                  "name": "plan_trajectory",
+-                  "kwargs": {
+-                      "agent_uid": "left_arm",
+-                      "keypose_names": [
+-                          "left_arm_milk_grasp_qpos",
+-                          "left_arm_milk_lift_qpos"
+-                      ]
+-                  }
+-              }
+-          },
+-          {
+-              "left_lift_to_move_basket": {
+-                  "src": "left_arm_milk_lift_qpos",
+-                  "sink": "left_arm_milk_move_basket_qpos",
+-                  "duration": 30,
+-                  "name": "plan_trajectory",
+-                  "kwargs": {
+-                      "agent_uid": "left_arm",
+-                      "keypose_names": [
+-                          "left_arm_milk_lift_qpos",
+-                          "left_arm_milk_move_basket_qpos"
+-                      ]
+-                  }
+-              }
+-          },
+-          {
+-            "left_move_basket_to_place": {
+-              "src": "left_arm_milk_move_basket_qpos",
+-              "sink": "left_arm_milk_place_qpos",
+-              "duration": 15,
+-              "name": "plan_trajectory",
+-              "kwargs": {
+-                "agent_uid": "left_arm",
+-                "keypose_names": [
+-                  "left_arm_milk_move_basket_qpos",
+-                  "left_arm_milk_place_qpos"
+-                ]
+-              }
+-            }
+-        },
+-        {
+-            "left_move_basket_to_monitor": {
+-            "src": "left_arm_milk_move_basket_qpos",
+-            "sink": "left_arm_final_monitor_qpos",
+-            "duration": 24,
+-            "name": "plan_trajectory",
+-            "kwargs": {
+-                "agent_uid": "left_arm",
+-                "keypose_names": [
+-                    "left_arm_milk_move_basket_qpos",
+-                    "left_arm_final_monitor_qpos"
+-                ]
+-            }
++            {
++                "left_init_to_grasp_pre1": {
++                    "src": "left_arm_init_qpos",
++                    "sink": "left_arm_milk_pre1_grasp_qpos",
++                    "duration": 30,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "left_arm",
++                        "keypose_names": [
++                            "left_arm_init_qpos",
++                            "left_arm_milk_pre1_grasp_qpos"
++                        ]
++                    }
++                }
++            },
++            {
++                "left_pre1_to_grasp": {
++                    "src": "left_arm_milk_pre1_grasp_qpos",
++                    "sink": "left_arm_milk_grasp_qpos",
++                    "duration": 15,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "left_arm",
++                        "keypose_names": [
++                            "left_arm_milk_pre1_grasp_qpos",
++                            "left_arm_milk_grasp_qpos"
++                        ]
++                    }
++                }
++            },
++            {
++                "left_grasp_to_lift": {
++                    "src": "left_arm_milk_grasp_qpos",
++                    "sink": "left_arm_milk_lift_qpos",
++                    "duration": 24,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "left_arm",
++                        "keypose_names": [
++                            "left_arm_milk_grasp_qpos",
++                            "left_arm_milk_lift_qpos"
++                        ]
++                    }
++                }
++            },
++            {
++                "left_lift_to_move_basket": {
++                    "src": "left_arm_milk_lift_qpos",
++                    "sink": "left_arm_milk_move_basket_qpos",
++                    "duration": 30,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "left_arm",
++                        "keypose_names": [
++                            "left_arm_milk_lift_qpos",
++                            "left_arm_milk_move_basket_qpos"
++                        ]
++                    }
++                }
++            },
++            {
++                "left_move_basket_to_place": {
++                    "src": "left_arm_milk_move_basket_qpos",
++                    "sink": "left_arm_milk_place_qpos",
++                    "duration": 15,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "left_arm",
++                        "keypose_names": [
++                            "left_arm_milk_move_basket_qpos",
++                            "left_arm_milk_place_qpos"
++                        ]
++                    }
++                }
++            },
++            {
++                "left_place_hold": {
++                    "src": "left_arm_milk_place_qpos",
++                    "sink": "left_arm_milk_place_qpos",
++                    "duration": 12,
++                    "name": "stand_still",
++                    "kwargs": {
++                        "agent_uid": "left_arm",
++                        "keypose_names": [
++                            "left_arm_milk_place_qpos",
++                            "left_arm_milk_place_qpos"
++                        ]
++                    }
++                }
++            },
++            {
++                "left_place_to_retreat_up": {
++                    "src": "left_arm_milk_place_qpos",
++                    "sink": "left_arm_milk_retreat_up_qpos",
++                    "duration": 15,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "left_arm",
++                        "keypose_names": [
++                            "left_arm_milk_place_qpos",
++                            "left_arm_milk_retreat_up_qpos"
++                        ]
++                    }
++                }
++            },
++            {
++                "left_retreat_up_to_monitor": {
++                    "src": "left_arm_milk_retreat_up_qpos",
++                    "sink": "left_arm_final_monitor_qpos",
++                    "duration": 24,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "left_arm",
++                        "keypose_names": [
++                            "left_arm_milk_retreat_up_qpos",
++                            "left_arm_final_monitor_qpos"
++                        ]
++                    }
++                }
+             }
+-        }
+         ],
+         "right_arm": [
+-          {
+-              "right_init_to_pre1": {
+-                "src": "right_arm_init_qpos",
+-                "sink": "right_arm_basket_pre1_grasp_qpos",
+-                "duration": 30,
+-                "name": "plan_trajectory",
+-                "kwargs": {
+-                  "agent_uid": "right_arm",
+-                  "keypose_names": [
+-                    "right_arm_init_qpos",
+-                    "right_arm_basket_pre1_grasp_qpos"
+-                  ]
+-                }
+-              }
+-          },
+-          {
+-              "right_pre1_to_grasp": {
+-                "src": "right_arm_basket_pre1_grasp_qpos",
+-                "sink": "right_arm_basket_grasp_qpos",
+-                "duration": 24,
+-                "name": "plan_trajectory",
+-                "kwargs": {
+-                  "agent_uid": "right_arm",
+-                  "keypose_names": [
+-                    "right_arm_basket_pre1_grasp_qpos",
+-                    "right_arm_basket_grasp_qpos"
+-                  ]
+-                }
+-              }
+-          },
+-          {
+-              "right_grasp_to_lift": {
+-                "src": "right_arm_basket_grasp_qpos",
+-                "sink": "right_arm_basket_lift_qpos",
+-                "duration": 24,
+-                "name": "plan_trajectory",
+-                "kwargs": {
+-                  "agent_uid": "right_arm",
+-                  "keypose_names": [
+-                    "right_arm_basket_grasp_qpos",
+-                    "right_arm_basket_lift_qpos"
+-                  ]
+-                }
+-              }
+-          },
+-          {
+-              "right_lift_to_place": {
+-                "src": "right_arm_basket_lift_qpos",
+-                "sink": "right_arm_basket_place_qpos",
+-                "duration": 35,
+-                "name": "plan_trajectory",
+-                "kwargs": {
+-                  "agent_uid": "right_arm",
+-                  "keypose_names": [
+-                    "right_arm_basket_lift_qpos",
+-                    "right_arm_basket_place_qpos"
+-                  ]
+-                }
+-              }
+-          },
+-          {
+-              "ending": {
+-                "src": "right_arm_basket_place_qpos",
+-                "sink": "right_arm_basket_place_qpos",
+-                "duration": 40,
+-                "name": "stand_still",
+-                "kwargs": {
+-                  "agent_uid": "right_arm",
+-                  "keypose_names": [
+-                    "right_arm_basket_place_qpos",
+-                    "right_arm_basket_place_qpos"
+-                  ]
++            {
++                "right_init_to_pre1": {
++                    "src": "right_arm_init_qpos",
++                    "sink": "right_arm_basket_pre1_grasp_qpos",
++                    "duration": 30,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "right_arm",
++                        "keypose_names": [
++                            "right_arm_init_qpos",
++                            "right_arm_basket_pre1_grasp_qpos"
++                        ]
++                    }
++                }
++            },
++            {
++                "right_pre1_to_grasp": {
++                    "src": "right_arm_basket_pre1_grasp_qpos",
++                    "sink": "right_arm_basket_grasp_qpos",
++                    "duration": 24,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "right_arm",
++                        "keypose_names": [
++                            "right_arm_basket_pre1_grasp_qpos",
++                            "right_arm_basket_grasp_qpos"
++                        ]
++                    }
++                }
++            },
++            {
++                "right_grasp_to_lift": {
++                    "src": "right_arm_basket_grasp_qpos",
++                    "sink": "right_arm_basket_lift_qpos",
++                    "duration": 24,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "right_arm",
++                        "keypose_names": [
++                            "right_arm_basket_grasp_qpos",
++                            "right_arm_basket_lift_qpos"
++                        ]
++                    }
++                }
++            },
++            {
++                "right_lift_to_place": {
++                    "src": "right_arm_basket_lift_qpos",
++                    "sink": "right_arm_basket_place_qpos",
++                    "duration": 35,
++                    "name": "plan_trajectory",
++                    "kwargs": {
++                        "agent_uid": "right_arm",
++                        "keypose_names": [
++                            "right_arm_basket_lift_qpos",
++                            "right_arm_basket_place_qpos"
++                        ]
++                    }
+                 }
+-              }
+-          }
++            },
++            {
++                "ending": {
++                    "src": "right_arm_basket_place_qpos",
++                    "sink": "right_arm_basket_place_qpos",
++                    "duration": 40,
++                    "name": "stand_still",
++                    "kwargs": {
++                        "agent_uid": "right_arm",
++                        "keypose_names": [
++                            "right_arm_basket_place_qpos",
++                            "right_arm_basket_place_qpos"
++                        ]
++                    }
++                }
++            }
+         ],
+         "left_eef": [
+             {
+@@ -1210,14 +1310,14 @@
+                 "left_move_basket_to_place"
+             ]
+         },
+-        "left_move_basket_to_monitor": {
++        "left_place_hold": {
+             "depend_tasks": [
+                 "open1"
+             ]
+         },
+         "right_init_to_pre1": {
+             "depend_tasks": [
+-                "left_move_basket_to_monitor"
++                "left_retreat_up_to_monitor"
+             ]
+         },
+         "rclose0": {
+@@ -1246,4 +1346,4 @@
+         "vis_gantt": false,
+         "create_goal_list": true
+     }
+-}
+\ No newline at end of file
++}

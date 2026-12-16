@@ -1,0 +1,6 @@
+{
+  "profile": "rw3",
+  "source": "upstream/configs/manipulate_pipette/random/gym_config.json",
+  "source_sha256": "1847efdf8287f73d4d9845177646895e580c7e65ba8e4fe6c76a429b0c8d6c31",
+  "note": "verbatim official random config; only dataset save_path changed (parallel collection worker)"
+}

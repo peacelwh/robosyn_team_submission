@@ -1,0 +1,3 @@
+{"profile": "off_a_retreat",
+ "note": "gym_config.json = organizers preliminary-evaluation random config for handle_basket (bundle 21dddde217df = public 77ce57bd + expanded ranges), verbatim, same ranges as off_a. Meant to be collected with the 2026-10-30 retreat expert (upstream/configs/handle_basket/action_config.json: after releasing the milk the left arm holds 12 steps with the gripper fully open, lifts 8 cm vertically, then retreats; right-arm basket carry unchanged). See docs/handle_basket_expert_retreat_2026-10-30.md.",
+ "expert": "action_config.json retreat variant (hold 12 / lift 0.08 m over 15 steps / monitor pose unchanged)"}

@@ -1,0 +1,84 @@
+{
+ "task": "mixer_operating",
+ "profile": "final_v2",
+ "base": "organizers' configs/<task>/random/gym_config.json (bundle_data)",
+ "generator": "make_v2_profiles.py",
+ "spec": {
+  "scale": {
+   "beaker": [
+    [
+     0.9,
+     0.9,
+     0.9
+    ],
+    [
+     1.1,
+     1.1,
+     1.15
+    ]
+   ]
+  },
+  "transparent": [
+   "beaker"
+  ],
+  "near": [
+   {
+    "asset": "milkbox",
+    "xy": [
+     [
+      0.7,
+      -0.45
+     ],
+     [
+      0.95,
+      -0.33
+     ]
+    ],
+    "avoid": [
+     "beaker",
+     "beaker_mixer"
+    ],
+    "d": 0.12,
+    "p": 0.7
+   },
+   {
+    "asset": "cuboid",
+    "xy": [
+     [
+      0.7,
+      -0.45
+     ],
+     [
+      0.95,
+      -0.33
+     ]
+    ],
+    "avoid": [
+     "beaker",
+     "beaker_mixer"
+    ],
+    "d": 0.12,
+    "p": 0.5
+   }
+  ]
+ },
+ "changes": [
+  "random_light: mode interval/10 steps -> reset (once per episode)",
+  "random_material: mode interval/10 steps -> reset (once per episode)",
+  "random_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_robot_material: mode interval/10 steps -> reset (once per episode)",
+  "random_robot_material: + solid_texture_count 256 (default palette 32)",
+  "random_plane_material: mode interval/10 steps -> reset (once per episode)",
+  "random_plane_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_beaker_mixer_material: mode interval/10 steps -> reset (once per episode)",
+  "random_beaker_mixer_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "v2_scale_beaker: new; body_scale [1.4, 1.4, 1.5] x U[0.9, 0.9, 0.9]..[1.1, 1.1, 1.15] (per mesh axis) -> [[1.26, 1.26, 1.35], [1.54, 1.54, 1.725]]",
+  "v2_material_beaker: new; p_original 0.5 (keeps the startup BSDF glass) / library 0.2 / solid 0.3",
+  "v2_near0_milkbox: new slot distractor_s0 = milk box 4.3x4.4x10 cm, xy [0.7,-0.45]..[0.95,-0.33] z 0.831, appear p=0.7, >= 0.12 m from ['beaker', 'beaker_mixer'], yaw U[-180,180]",
+  "v2_near0_milkbox_scale: pool object distractor_pool_000_Milk_Packaging body_scale x U[0.8,1.2] per axis",
+  "v2_near0_milkbox_material: pool object material p_original 0.2 / library 0.4 / solid 0.4",
+  "v2_near1_cuboid: new slot distractor_s1 = cuboid box 7x4.7x4.7 cm, xy [0.7,-0.45]..[0.95,-0.33] z 0.86, appear p=0.5, >= 0.12 m from ['beaker', 'beaker_mixer'], yaw U[-180,180]",
+  "v2_near1_cuboid_scale: pool object distractor_pool_000_a6_cuboid_centered body_scale x U[0.8,1.2] per axis",
+  "v2_near1_cuboid_material: pool object material p_original 0.2 / library 0.4 / solid 0.4"
+ ]
+}

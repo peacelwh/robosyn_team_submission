@@ -1,0 +1,18 @@
+{
+  "robosynchallenge": {
+    "url": "https://github.com/EDEM-AI/RoboSynChallenge.git",
+    "branch": "main",
+    "commit": "45d9b9c4c78c66ef340a055697f3ad833ce567f4"
+  },
+  "embodichain": {
+    "url": "https://github.com/DexForce/EmbodiChain.git",
+    "tag": "v0.2.4",
+    "commit": "9ebee30011f378f94a7cbe78b01d8c2eacba231a"
+  },
+  "notes": [
+    "Data generation, training and our own evaluations used EmbodiChain v0.2.4.",
+    "The clean install test of the evaluation package used RoboSynChallenge 45d9b9c and EmbodiChain v0.2.4.post1.",
+    "dexsim-engine 0.4.3 is required by EmbodiChain v0.2.4 (the policy/pi05 lock names 0.4.1).",
+    "patches/openpi_training_config.diff applies to policy/pi05/src/openpi/training/config.py of the commit above."
+  ]
+}

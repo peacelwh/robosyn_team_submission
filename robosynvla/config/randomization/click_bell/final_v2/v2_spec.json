@@ -1,0 +1,64 @@
+{
+ "task": "click_bell",
+ "profile": "final_v2",
+ "base": "organizers' configs/<task>/random/gym_config.json (bundle_data)",
+ "generator": "make_v2_profiles.py",
+ "spec": {
+  "scale": {},
+  "near": [
+   {
+    "asset": "tomato",
+    "xy": [
+     [
+      0.25,
+      -0.45
+     ],
+     [
+      1.0,
+      0.45
+     ]
+    ],
+    "avoid": [
+     "button"
+    ],
+    "d": 0.1,
+    "p": 0.7
+   },
+   {
+    "asset": "cuboid",
+    "xy": [
+     [
+      0.25,
+      -0.45
+     ],
+     [
+      1.0,
+      0.45
+     ]
+    ],
+    "avoid": [
+     "button"
+    ],
+    "d": 0.11,
+    "p": 0.5
+   }
+  ]
+ },
+ "changes": [
+  "random_light: mode interval/10 steps -> reset (once per episode)",
+  "random_material: mode interval/10 steps -> reset (once per episode)",
+  "random_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_robot_material: mode interval/10 steps -> reset (once per episode)",
+  "random_robot_material: + solid_texture_count 256 (default palette 32)",
+  "random_plane_material: mode interval/10 steps -> reset (once per episode)",
+  "random_plane_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_button_material: mode interval/10 steps -> reset (once per episode)",
+  "random_button_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "v2_near0_tomato: new slot distractor_s0 = tomato 5.4x4.2x5.6 cm, xy [0.25,-0.45]..[1.0,0.45] z 0.831, appear p=0.7, >= 0.1 m from ['button'], yaw U[-180,180]",
+  "v2_near0_tomato_scale: pool object distractor_pool_000_asset_simready body_scale x U[0.8,1.2] per axis",
+  "v2_near0_tomato_material: pool object material p_original 0.2 / library 0.4 / solid 0.4",
+  "v2_near1_cuboid: new slot distractor_s1 = cuboid box 7x4.7x4.7 cm, xy [0.25,-0.45]..[1.0,0.45] z 0.86, appear p=0.5, >= 0.11 m from ['button'], yaw U[-180,180]",
+  "v2_near1_cuboid_scale: pool object distractor_pool_000_a6_cuboid_centered body_scale x U[0.8,1.2] per axis",
+  "v2_near1_cuboid_material: pool object material p_original 0.2 / library 0.4 / solid 0.4"
+ ]
+}

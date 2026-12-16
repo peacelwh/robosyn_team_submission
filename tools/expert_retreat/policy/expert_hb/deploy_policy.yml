@@ -1,0 +1,23 @@
+# Scripted-expert "policy" for scripts/eval_policy.py: plans the task expert (create_demo_action_list) on the
+# evaluator's own reset scene and executes it open-loop, holding the last action until success or timeout.
+policy_name: expert_hb
+task_name: null
+setting: null
+model_name: expert
+seed: 0
+max_episodes: 20
+max_steps: 1000
+headless: true
+device: cpu
+renderer: hybrid
+gpu_id: 0
+pytorch_device: cpu
+num_envs: 1
+filter_dataset_saving: true
+eval_video_log: true
+eval_video_obs_keys:
+  - cam_high
+  - cam_left_wrist
+  - cam_right_wrist
+eval_reset_sync_steps: 0
+eval_expert_check: false

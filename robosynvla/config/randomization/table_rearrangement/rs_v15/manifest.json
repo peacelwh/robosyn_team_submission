@@ -1,0 +1,11 @@
+{
+  "profile": "rs_v15",
+  "factors": {
+    "visual": 1.5,
+    "pose": 1.0,
+    "other": 1.0
+  },
+  "source": "upstream/configs/table_rearrangement/random/gym_config.json",
+  "source_sha256": "39ca846d19bc34c7852450951571171719923eae25a0b682a449956003b70047",
+  "note": "range-shift stress test: ranges of existing official random events rescaled about their centre; cam_high extrinsics untouched"
+}

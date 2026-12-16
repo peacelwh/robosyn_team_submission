@@ -1,0 +1,364 @@
+{
+  "datasets": {
+    "RoboSynChallenge/cobotmagic_Real_click_bell": {
+      "episodes": 60,
+      "files": 248,
+      "last_modified": "2026-07-01T08:30:34Z",
+      "revision": "909682d4c49bddcb298e39bab7c9191cf38c37ec",
+      "used_storage_bytes": 144573363
+    },
+    "RoboSynChallenge/cobotmagic_Real_drawer_open_place": {
+      "episodes": 60,
+      "files": 248,
+      "last_modified": "2026-07-01T08:30:42Z",
+      "revision": "29f77af1d792472032c2aa897e9b2da59f425cc1",
+      "used_storage_bytes": 301634062
+    },
+    "RoboSynChallenge/cobotmagic_Real_handle_basket": {
+      "episodes": 60,
+      "files": 248,
+      "last_modified": "2026-07-01T08:30:36Z",
+      "revision": "5e00ffcad891352027eaad5937696e4075044a31",
+      "used_storage_bytes": 429899781
+    },
+    "RoboSynChallenge/cobotmagic_Real_item_assembly": {
+      "episodes": 60,
+      "files": 248,
+      "last_modified": "2026-07-01T08:30:46Z",
+      "revision": "4f290ecb48674e9230d24d146f26deecd80ca116",
+      "used_storage_bytes": 377577190
+    },
+    "RoboSynChallenge/cobotmagic_Real_items_handover": {
+      "episodes": 60,
+      "files": 248,
+      "last_modified": "2026-07-01T08:30:41Z",
+      "revision": "a362a35bedd9381068d1bd55612959921605e9d1",
+      "used_storage_bytes": 339231403
+    },
+    "RoboSynChallenge/cobotmagic_Real_manipulate_pipette": {
+      "episodes": 60,
+      "files": 248,
+      "last_modified": "2026-07-01T08:30:47Z",
+      "revision": "08b726d3544a81b35f5bf573f6c394023db6403f",
+      "used_storage_bytes": 332117735
+    },
+    "RoboSynChallenge/cobotmagic_Real_mixer_operating": {
+      "episodes": 60,
+      "files": 248,
+      "last_modified": "2026-07-01T08:30:44Z",
+      "revision": "ceb71c4f0d1361600c1e2eb11042d417de2c503c",
+      "used_storage_bytes": 323622749
+    },
+    "RoboSynChallenge/cobotmagic_Real_sample_loading": {
+      "episodes": 60,
+      "files": 248,
+      "last_modified": "2026-07-01T08:30:49Z",
+      "revision": "bf784b7accdba5dd458183a859ed474cd792202f",
+      "used_storage_bytes": 1149489058
+    },
+    "RoboSynChallenge/cobotmagic_Real_table_rearrangement": {
+      "episodes": 60,
+      "files": 248,
+      "last_modified": "2026-07-01T08:30:39Z",
+      "revision": "4ab0ab578b1b2af91ef9e4ebf5c800caf30a0421",
+      "used_storage_bytes": 297599858
+    },
+    "RoboSynChallenge/cobotmagic_Real_water_pouring": {
+      "episodes": 60,
+      "files": 248,
+      "last_modified": "2026-07-01T08:30:37Z",
+      "revision": "ea1a2732b9af97370baf41f97914be0bc5e83bdc",
+      "used_storage_bytes": 1098541935
+    },
+    "RoboSynChallenge/cobotmagic_Sim_click_bell": {
+      "episodes": 1000,
+      "files": 4006,
+      "last_modified": "2026-07-01T18:10:25Z",
+      "revision": "dd1f0de495cfec3240beaf2714f239168d5b3fae",
+      "used_storage_bytes": 739447435
+    },
+    "RoboSynChallenge/cobotmagic_Sim_drawer_open_place": {
+      "episodes": 1000,
+      "files": 4006,
+      "last_modified": "2026-07-09T18:57:02Z",
+      "revision": "6fdf6ee1ed74bbbbc0216d507c8a19c8994a15c3",
+      "used_storage_bytes": 12076828654
+    },
+    "RoboSynChallenge/cobotmagic_Sim_handle_basket": {
+      "episodes": 1000,
+      "files": 4006,
+      "last_modified": "2026-09-04T04:32:01Z",
+      "revision": "c40819caabfea75e0724307845ddf5ee7f15ae8a",
+      "superseded_revision": "e5c0c3f25cff9d048c5fa6615b50351c45115684",
+      "used_storage_bytes": 11508988645
+    },
+    "RoboSynChallenge/cobotmagic_Sim_item_assembly": {
+      "episodes": 1000,
+      "files": 4006,
+      "last_modified": "2026-09-15T07:44:16Z",
+      "revision": "a2f2a4cecaa4f7f08bff309a3eac85c574bb2a86",
+      "superseded_revision": "033856dc40f698d9b4c82b87e00c8d171d92b925",
+      "used_storage_bytes": 8487010536
+    },
+    "RoboSynChallenge/cobotmagic_Sim_items_handover": {
+      "episodes": 1000,
+      "files": 4006,
+      "last_modified": "2026-07-13T13:38:30Z",
+      "revision": "20a88bf0bc3fe3a1ae58ad97ed60a06c3431684a",
+      "used_storage_bytes": 9103887580
+    },
+    "RoboSynChallenge/cobotmagic_Sim_manipulate_pipette": {
+      "episodes": 1000,
+      "files": 4006,
+      "last_modified": "2026-07-09T19:04:47Z",
+      "revision": "168885aec78256de14e0c130ea12a6ba43e714a7",
+      "used_storage_bytes": 8543102388
+    },
+    "RoboSynChallenge/cobotmagic_Sim_mixer_operating": {
+      "episodes": 1000,
+      "files": 4006,
+      "last_modified": "2026-07-07T10:30:39Z",
+      "revision": "fe5428c644932747b1109da98c6dc79a1caabd51",
+      "used_storage_bytes": 9490036800
+    },
+    "RoboSynChallenge/cobotmagic_Sim_sample_loading": {
+      "episodes": 1000,
+      "files": 4006,
+      "last_modified": "2026-07-14T07:38:28Z",
+      "revision": "67208f9ba05f2f29a77b9c5e7b64acf26c3b3c44",
+      "used_storage_bytes": 11807863100
+    },
+    "RoboSynChallenge/cobotmagic_Sim_table_rearrangement": {
+      "episodes": 1000,
+      "files": 4006,
+      "last_modified": "2026-07-09T19:06:23Z",
+      "revision": "ca14fdfbb9d39914f09b343e072618462bea97b8",
+      "used_storage_bytes": 5337952460
+    },
+    "RoboSynChallenge/cobotmagic_Sim_water_pouring": {
+      "episodes": 1000,
+      "files": 4006,
+      "last_modified": "2026-07-09T19:10:49Z",
+      "revision": "932a287657983c41465d6c9baee5dd478ef61b90",
+      "used_storage_bytes": 5746487831
+    }
+  },
+  "generated_at": "2026-09-22T21:40:00+08:00",
+  "models": {
+    "RoboSynChallenge/ACT_sim_click_bell": {
+      "last_modified": "2026-07-22T05:38:36Z",
+      "model_bytes": 206563032,
+      "model_file": "model.safetensors",
+      "model_sha256": "48e84197ca3598a852ab5cf5f6d45dcd91d68fb55f0935d83b1e71b23b4687f4",
+      "revision": "677e65fbb15974024ff840893496197ef7db26d4"
+    },
+    "RoboSynChallenge/ACT_sim_drawer_open_place": {
+      "last_modified": "2026-07-21T09:34:09Z",
+      "model_bytes": 206563032,
+      "model_file": "model.safetensors",
+      "model_sha256": "2392100f4ef41c0d17c6a1f01b4fc244be098dbca0928bc7f90a07c1f6b4992c",
+      "revision": "592e30434aad83cf7bd8f1ee105d7c401488743d"
+    },
+    "RoboSynChallenge/ACT_sim_handle_basket": {
+      "last_modified": "2026-09-01T02:18:47Z",
+      "model_bytes": 206563032,
+      "model_file": "model.safetensors",
+      "model_sha256": "3af52f2a079e66f00c6abc2c8710aef6a8dc3d7f77217a0beb7f53b5db980c7e",
+      "revision": "6d5c70c4bb367e23b43e95cb155f7ad53f30cc79"
+    },
+    "RoboSynChallenge/ACT_sim_item_assembly": {
+      "last_modified": "2026-09-01T02:40:52Z",
+      "model_bytes": 206563032,
+      "model_file": "model.safetensors",
+      "model_sha256": "69462a12dbb0fe9bee654226ca714778ca5f83e420258456721626befb15bdac",
+      "revision": "58955958519157176712a1eff319018d78177ddb"
+    },
+    "RoboSynChallenge/ACT_sim_items_handover": {
+      "last_modified": "2026-09-01T06:17:57Z",
+      "model_bytes": 206563032,
+      "model_file": "model.safetensors",
+      "model_sha256": "ed95576e59662af5c9a7a49af09822795b44b14251566f8cdb4955a0107d8071",
+      "revision": "86f6ca7f5decd17a92c3218f295de53497383d14"
+    },
+    "RoboSynChallenge/ACT_sim_manipulate_pipette": {
+      "last_modified": "2026-09-01T02:00:38Z",
+      "model_bytes": 206563032,
+      "model_file": "model.safetensors",
+      "model_sha256": "d6bcc59b9688e6c6fbb1017ff144ac868fec4bc9800243d6e4b0c2fa2dc4869f",
+      "revision": "ca013b2e202d594bf347530c61c3ba28c06d1bc2"
+    },
+    "RoboSynChallenge/ACT_sim_mixer_operating": {
+      "last_modified": "2026-07-21T09:35:35Z",
+      "model_bytes": 206563032,
+      "model_file": "model.safetensors",
+      "model_sha256": "d7b19d76e6a4177ddd5acae1c141a9c53c5585bc9b52ea6bbf55b5ce8780ad97",
+      "revision": "0f12c53a2a6e093ae5e1e28f20480296b45fdf2b"
+    },
+    "RoboSynChallenge/ACT_sim_sample_loading": {
+      "last_modified": "2026-09-01T06:40:17Z",
+      "model_bytes": 206563032,
+      "model_file": "model.safetensors",
+      "model_sha256": "f9d42ab0ac597aaef3eaf4aaeae08b15de6d96240be2c64fe4196fabc1dbbd3a",
+      "revision": "917bf2796f18abd0a16f723573382161f1a5c5c8"
+    },
+    "RoboSynChallenge/ACT_sim_table_rearrangement": {
+      "last_modified": "2026-07-21T09:34:55Z",
+      "model_bytes": 206563032,
+      "model_file": "model.safetensors",
+      "model_sha256": "6436978996239434191ba0fe5cd0dba91c832b57fa83b1038d4f19e138ac0be8",
+      "revision": "3a46b36fade1772176b791dd87349f479d0a98c8"
+    },
+    "RoboSynChallenge/ACT_sim_water_pouring": {
+      "last_modified": "2026-07-21T08:54:58Z",
+      "model_bytes": 206563032,
+      "model_file": "model.safetensors",
+      "model_sha256": "40aa483bf3ff18314e89c17ed91066cca867a8aa587c5fb9ecbb963c0eed330c",
+      "revision": "0bf0fcfc931a69c52871385f28068fcf873cf07a"
+    },
+    "RoboSynChallenge/DP_sim_click_bell": {
+      "last_modified": "2026-07-22T05:45:50Z",
+      "model_bytes": 1083151064,
+      "model_file": "model.safetensors",
+      "model_sha256": "b0de2a06a2bf1e1fd16a428b7ccc39595df686673f41c54323d42e031b03cf71",
+      "revision": "fb8c9551e0fade7c4888a926ab577b85f0684da1"
+    },
+    "RoboSynChallenge/DP_sim_drawer_open_place": {
+      "last_modified": "2026-07-21T09:36:20Z",
+      "model_bytes": 1083151064,
+      "model_file": "model.safetensors",
+      "model_sha256": "3cbf2f5ccfcf93119be59af15eb9d3c90d1d6b9d36dcdebb2a71833ff04c139a",
+      "revision": "c5600daa96623adb4f8cd0c156b70836c30b1288"
+    },
+    "RoboSynChallenge/DP_sim_handle_basket": {
+      "last_modified": "2026-09-01T02:41:30Z",
+      "model_bytes": 1083151064,
+      "model_file": "model.safetensors",
+      "model_sha256": "0261901dda2750a0054a660bfed53db2949e7f5d03b08fa9744796863255b4fa",
+      "revision": "07f77f6ba48722677ad85efe8cb18c56ca002da7"
+    },
+    "RoboSynChallenge/DP_sim_item_assembly": {
+      "last_modified": "2026-09-01T03:11:27Z",
+      "model_bytes": 1083151064,
+      "model_file": "model.safetensors",
+      "model_sha256": "4dacd68ac8f3aaa5be0e3d7582453247e3b033b72500f69b3a94f80d00185c68",
+      "revision": "dcdb3ee8ec57108e04982b3c9b78394be1a5c8d8"
+    },
+    "RoboSynChallenge/DP_sim_items_handover": {
+      "last_modified": "2026-09-01T06:27:00Z",
+      "model_bytes": 1083151064,
+      "model_file": "model.safetensors",
+      "model_sha256": "6c466856cf00d19af57dd2aad3fd740ed75e5b373e82f1bae58142ac9dded95f",
+      "revision": "8fcaba9ae2530ec919ae51c9a559b43cf39b36a9"
+    },
+    "RoboSynChallenge/DP_sim_manipulate_pipette": {
+      "last_modified": "2026-09-01T02:12:46Z",
+      "model_bytes": 1083151064,
+      "model_file": "model.safetensors",
+      "model_sha256": "01decd9d10e7583845c9ca2ade58ddb650e98057cbe4df73d753d13eb1d7ec35",
+      "revision": "0476572763551b514f11339eab16e9ad4e2b75d4"
+    },
+    "RoboSynChallenge/DP_sim_mixer_operating": {
+      "last_modified": "2026-07-21T09:36:22Z",
+      "model_bytes": 1083151064,
+      "model_file": "model.safetensors",
+      "model_sha256": "46210731ab4e54fbe724800c25b6e78f3c65450d6563cd37d314783ed200cb67",
+      "revision": "c05afece66ead46b47f6532c86d95cb3dd0f628e"
+    },
+    "RoboSynChallenge/DP_sim_sample_loading": {
+      "last_modified": "2026-09-01T06:46:16Z",
+      "model_bytes": 1083151064,
+      "model_file": "model.safetensors",
+      "model_sha256": "408c95263f91c6923fb03d3dfe0009f25c85e28e881c2900d1bd289cbba49363",
+      "revision": "9bfc527f94c2bdc3e87a1d3796f0a46be8d32a65"
+    },
+    "RoboSynChallenge/DP_sim_table_rearrangement": {
+      "last_modified": "2026-07-21T09:36:23Z",
+      "model_bytes": 1083151064,
+      "model_file": "model.safetensors",
+      "model_sha256": "59aa1f2c4fdb289ba66649562388e2ae01c38a86212bb02d42c405841cf486ce",
+      "revision": "99c73475a13ec2583b5105dc3773f88bbdeba9f5"
+    },
+    "RoboSynChallenge/DP_sim_water_pouring": {
+      "last_modified": "2026-07-21T09:36:17Z",
+      "model_bytes": 1083151064,
+      "model_file": "model.safetensors",
+      "model_sha256": "e79448291eac60b4b408ba543eded7d64052c2adfce8f044ad5ffea9fc1a5caf",
+      "revision": "b67e1ce7444dfa2940970088ebbe04a8b01013cc"
+    },
+    "RoboSynChallenge/SmolVLA_sim_click_bell": {
+      "last_modified": "2026-08-17T08:26:51Z",
+      "model_bytes": 906712520,
+      "model_file": "model.safetensors",
+      "model_sha256": "5082a9d2a00bf24de1b8352461a01f35f57896ef6e29fe44fafe78e36d49d5c9",
+      "revision": "27965b7e2432f5a3084f2c60a04bff7c5a47b853"
+    },
+    "RoboSynChallenge/SmolVLA_sim_drawer_open_place": {
+      "last_modified": "2026-08-17T08:38:33Z",
+      "model_bytes": 906712520,
+      "model_file": "model.safetensors",
+      "model_sha256": "7db7937d1e322e8e2416778320151d50714ff4ac9b1929061762b77fefb52e13",
+      "revision": "c0088d84a568f93fb4401aabafcc41cf643efcdd"
+    },
+    "RoboSynChallenge/SmolVLA_sim_handle_basket": {
+      "last_modified": "2026-08-17T08:24:11Z",
+      "model_bytes": 906712520,
+      "model_file": "model.safetensors",
+      "model_sha256": "3c56e20a73900a4f7ef8655252c4e0cd195ae3db5c6990d0d133125f2ca1f0f4",
+      "revision": "0de9a93f124bd4ebe2fbd0d572ce3133806b82a9"
+    },
+    "RoboSynChallenge/SmolVLA_sim_item_assembly": {
+      "last_modified": "2026-08-17T09:07:36Z",
+      "model_bytes": 906712520,
+      "model_file": "model.safetensors",
+      "model_sha256": "0e59f8f47b81d7d15f0acf56efafd4249bc98ab5dfd4dc3e4ae31c5b1cd15e64",
+      "revision": "db32020164ed2c7264804a5eb036a38a07d879ca"
+    },
+    "RoboSynChallenge/SmolVLA_sim_items_handover": {
+      "last_modified": "2026-08-17T08:48:47Z",
+      "model_bytes": 906712520,
+      "model_file": "model.safetensors",
+      "model_sha256": "1805f76a3d06390f26c221d0601969fb2357390769e5a4fcd75159165c6aa626",
+      "revision": "fabe9462853965228e90e34bd517aa4e43bad323"
+    },
+    "RoboSynChallenge/SmolVLA_sim_manipulate_pipette": {
+      "last_modified": "2026-08-17T08:52:38Z",
+      "model_bytes": 906712520,
+      "model_file": "model.safetensors",
+      "model_sha256": "4df62264c60895e95d146e41f08630fc028fd6331ce2c39c77f6dd785673fad2",
+      "revision": "dd0e80bc7d5fa5081e1fa07f1b7115bad6dbffa0"
+    },
+    "RoboSynChallenge/SmolVLA_sim_mixer_operating": {
+      "last_modified": "2026-08-17T08:50:48Z",
+      "model_bytes": 906712520,
+      "model_file": "model.safetensors",
+      "model_sha256": "9e8148410c87f707fb0759dcfb1d1a2a3abb4be52b935e968a7f4fde8e6bf607",
+      "revision": "42311ef3e795079caefee7a28f05c967caa870ac"
+    },
+    "RoboSynChallenge/SmolVLA_sim_sample_loading": {
+      "last_modified": "2026-08-17T08:43:00Z",
+      "model_bytes": 906712520,
+      "model_file": "model.safetensors",
+      "model_sha256": "5faf98300e6d456e1c843b4a052aad540a4ca612f184471d156cbb95b511e359",
+      "revision": "2a4f41ab3be8e5f544c890d6054bc8de3be5c53b"
+    },
+    "RoboSynChallenge/SmolVLA_sim_table_rearrangement": {
+      "last_modified": "2026-08-17T09:10:43Z",
+      "model_bytes": 906712520,
+      "model_file": "model.safetensors",
+      "model_sha256": "dee9a861d9e4e3dd57fc8f306d262d374d39c0c3c1032b399761c367d36fa08b",
+      "revision": "913b29a7136876108a330aead1855309f985cbd8"
+    },
+    "RoboSynChallenge/SmolVLA_sim_water_pouring": {
+      "last_modified": "2026-08-17T08:34:38Z",
+      "model_bytes": 906712520,
+      "model_file": "model.safetensors",
+      "model_sha256": "d0b892ab542875f60e84dec8f7230160f9a4f09929fc99cb1c27222549ffd39e",
+      "revision": "2bf5d9c2d8d0b5820ba5c9fe6284c5ff8647561f"
+    }
+  },
+  "notes": [
+    "Only artifacts actually audited are pinned here; an absent entry intentionally follows the Hub repository default revision.",
+    "All 10 official-task simulation and real dataset locks were read with files_metadata from the official Hugging Face API on 2026-08-06; cobotmagic_Sim_handle_basket (re-collected 2026-09-04) and cobotmagic_Sim_item_assembly (2026-09-15) were re-audited on 2026-09-22.",
+    "All 30 released models (ACT/DP/SmolVLA x 10 tasks) were read with blobs metadata from the official Hugging Face API on 2026-09-22."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+ "task": "items_handover",
+ "profile": "noscale",
+ "base": "organizers' configs/<task>/random/gym_config.json (bundle_data)",
+ "generator": "make_v2_profiles.py",
+ "spec": {
+  "table_top": 0.875,
+  "scale": {
+   "pen": [
+    [
+     0.95,
+     0.85,
+     0.85
+    ],
+    [
+     1.15,
+     1.2,
+     1.2
+    ]
+   ],
+   "holder": [
+    [
+     0.9,
+     1.0,
+     0.9
+    ],
+    [
+     1.15,
+     1.0,
+     1.15
+    ]
+   ]
+  },
+  "near": [
+   {
+    "asset": "tube20",
+    "xy": [
+     [
+      0.42,
+      -0.45
+     ],
+     [
+      0.78,
+      -0.02
+     ]
+    ],
+    "avoid": [
+     "pen",
+     "holder"
+    ],
+    "d": 0.12,
+    "p": 0.7
+   },
+   {
+    "asset": "beaker",
+    "xy": [
+     [
+      0.4,
+      0.02
+     ],
+     [
+      0.8,
+      0.45
+     ]
+    ],
+    "avoid": [
+     "pen",
+     "holder"
+    ],
+    "d": 0.12,
+    "p": 0.6
+   }
+  ]
+ },
+ "changes": [
+  "random_light: mode interval/10 steps -> reset (once per episode)",
+  "random_material: mode interval/10 steps -> reset (once per episode)",
+  "random_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_robot_material: mode interval/10 steps -> reset (once per episode)",
+  "random_robot_material: + solid_texture_count 256 (default palette 32)",
+  "random_plane_material: mode interval/10 steps -> reset (once per episode)",
+  "random_plane_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_pen_material: mode interval/10 steps -> reset (once per episode)",
+  "random_pen_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_holder_material: mode interval/10 steps -> reset (once per episode)",
+  "random_holder_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "v2_near0_tube20: new slot distractor_s0 = centrifuge tube 20x3.9 cm, xy [0.42,-0.45]..[0.78,-0.02] z 0.905, appear p=0.7, >= 0.12 m from ['pen', 'holder'], yaw U[-180,180]",
+  "v2_near0_tube20_scale: pool object distractor_pool_000_2guijiao_standard body_scale x U[0.8,1.2] per axis",
+  "v2_near0_tube20_material: pool object material p_original 0.2 / library 0.4 / solid 0.4",
+  "v2_near1_beaker: new slot distractor_s1 = beaker 6.5x6x7.2 cm, xy [0.4,0.02]..[0.8,0.45] z 0.881, appear p=0.6, >= 0.12 m from ['pen', 'holder'], yaw U[-180,180]",
+  "v2_near1_beaker_scale: pool object distractor_pool_000_beaker body_scale x U[0.8,1.2] per axis",
+  "v2_near1_beaker_material: pool object material p_original 0.2 / library 0.4 / solid 0.4"
+ ]
+}

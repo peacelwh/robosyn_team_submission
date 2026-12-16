@@ -1,0 +1,11 @@
+{
+  "profile": "rs_w13",
+  "factors": {
+    "visual": 1.3,
+    "pose": 1.3,
+    "other": 1.3
+  },
+  "source": "upstream/configs/drawer_open_place/random/gym_config.json",
+  "source_sha256": "414752051d680ab00da25221e72af2f6087027ee153231a0689ee65bb357acce",
+  "note": "range-shift stress test: ranges of existing official random events rescaled about their centre; cam_high extrinsics untouched"
+}

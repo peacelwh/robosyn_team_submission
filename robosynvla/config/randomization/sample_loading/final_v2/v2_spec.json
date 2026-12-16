@@ -1,0 +1,84 @@
+{
+ "task": "sample_loading",
+ "profile": "final_v2",
+ "base": "organizers' configs/<task>/random/gym_config.json (bundle_data)",
+ "generator": "make_v2_profiles.py",
+ "spec": {
+  "scale": {
+   "cube": [
+    [
+     0.95,
+     0.95,
+     0.92
+    ],
+    [
+     1.0,
+     1.0,
+     1.08
+    ]
+   ]
+  },
+  "transparent": [
+   "cube"
+  ],
+  "near": [
+   {
+    "asset": "atomic_pen",
+    "xy": [
+     [
+      0.78,
+      -0.45
+     ],
+     [
+      0.95,
+      -0.05
+     ]
+    ],
+    "avoid": [
+     "cube",
+     "rack"
+    ],
+    "d": 0.13,
+    "p": 0.7
+   },
+   {
+    "asset": "tube20",
+    "xy": [
+     [
+      0.3,
+      -0.45
+     ],
+     [
+      0.95,
+      -0.4
+     ]
+    ],
+    "avoid": [
+     "cube",
+     "rack"
+    ],
+    "d": 0.13,
+    "p": 0.5
+   }
+  ]
+ },
+ "changes": [
+  "random_light: mode interval/10 steps -> reset (once per episode)",
+  "random_material: mode interval/10 steps -> reset (once per episode)",
+  "random_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_robot_material: mode interval/10 steps -> reset (once per episode)",
+  "random_robot_material: + solid_texture_count 256 (default palette 32)",
+  "random_plane_material: mode interval/10 steps -> reset (once per episode)",
+  "random_plane_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "random_rack_material: mode interval/10 steps -> reset (once per episode)",
+  "random_rack_material: + solid_texture_count 256, metallic [0,0.4], roughness [0.3,1] (library tier)",
+  "v2_scale_cube: new; body_scale [1.1, 1.1, 1.3] x U[0.95, 0.95, 0.92]..[1.0, 1.0, 1.08] (per mesh axis) -> [[1.045, 1.045, 1.196], [1.1, 1.1, 1.404]]",
+  "v2_material_cube: new; p_original 0.5 (keeps the startup BSDF glass) / library 0.2 / solid 0.3",
+  "v2_near0_atomic_pen: new slot distractor_s0 = pen 15x1.2x0.9 cm, xy [0.78,-0.45]..[0.95,-0.05] z 0.837, appear p=0.7, >= 0.13 m from ['cube', 'rack'], yaw U[-180,180]",
+  "v2_near0_atomic_pen_scale: pool object distractor_pool_000_atomic_pen_centered body_scale x U[0.8,1.2] per axis",
+  "v2_near0_atomic_pen_material: pool object material p_original 0.2 / library 0.4 / solid 0.4",
+  "v2_near1_tube20: new slot distractor_s1 = centrifuge tube 20x3.9 cm, xy [0.3,-0.45]..[0.95,-0.4] z 0.855, appear p=0.5, >= 0.13 m from ['cube', 'rack'], yaw U[-180,180]",
+  "v2_near1_tube20_scale: pool object distractor_pool_000_2guijiao_standard body_scale x U[0.8,1.2] per axis",
+  "v2_near1_tube20_material: pool object material p_original 0.2 / library 0.4 / solid 0.4"
+ ]
+}
