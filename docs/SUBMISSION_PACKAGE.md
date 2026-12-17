@@ -1,6 +1,6 @@
 # RoboSynChallenge submission — `robosyn_team`
 
-**Team PeaceVLA** — Wenhao Li, Kai Kang, Yurong Liu (SDU, SLAI, CUHK-SZ, NUS). Contact: wenhao.li@mail.sdu.edu.cn
+**Team PeaceVLA** — Wenhao Li, Yurong Liu, Kai Kang, Yilong Yin, Liqiang Nie (Shandong University, Shenzhen Loop Area Institute, National University of Singapore, The Chinese University of Hong Kong, Shenzhen, Harbin Institute of Technology (Shenzhen)). Contact: wenhao.li@mail.sdu.edu.cn
 
 This directory is the evaluation package we hand to the organisers
 (GitHub repository + Hugging Face checkpoints, see the competition FAQ).

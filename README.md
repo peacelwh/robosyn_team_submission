@@ -2,8 +2,14 @@
 
 **Time-Aligned Sim-Real Co-Training and Guarded Execution for Dual-Arm Manipulation**
 
-Code of team PeaceVLA for the [RoboSynChallenge](https://robosyn-bench.net) at NeurIPS 2026
-(Wenhao Li, Kai Kang, Yurong Liu). Contact: wenhao.li@mail.sdu.edu.cn
+Wenhao Li<sup>1,2</sup>, Yurong Liu<sup>3</sup>, Kai Kang<sup>4</sup>, Yilong Yin<sup>1,†</sup>, Liqiang Nie<sup>5,†</sup>
+
+<sup>1</sup>Shandong University, <sup>2</sup>Shenzhen Loop Area Institute, <sup>3</sup>National University of Singapore,
+<sup>4</sup>The Chinese University of Hong Kong, Shenzhen, <sup>5</sup>Harbin Institute of Technology (Shenzhen)
+
+<sup>†</sup>Corresponding authors. Contact: wenhao.li@mail.sdu.edu.cn
+
+Code of team PeaceVLA for the [RoboSynChallenge](https://robosyn-bench.net) at NeurIPS 2026.
 
 One π0.5 policy serves all ten dual-arm tasks. It is trained on the released synthetic and real
 demonstrations and on 13,082 further synthetic episodes that we generated with the released scripted
